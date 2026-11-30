@@ -4,9 +4,9 @@
 //   Saat 16 · masalah 17 · menumpuk 18 · kepalanya 19 · penuh 20 · takut 23 · beban 25 · Jadi 26 · diamnya 27 · bukan 28 · tenang 29 · Diamnya 30 · penuh 31
 (() => {
   const N = KT.koran, { lin, pop, txt, out, INK } = KT, SERIF = { font: 'Playfair Display', weight: 900, color: N.TINTA };
-  const H2 = wi(9) - 0.4, H3 = wi(16) - 0.4, H4 = wi(26) - 0.4;                          // halaman 2, 3, 4 berputar masuk
+  const H2 = wi(9) - 0.4, H3 = wi(16) - 0.4, H4 = wi(26) - 0.12;                          // halaman 2, 3, 4 berputar masuk
   cue(0.05, 'whoosh', -5); cue(wi(3), 'thud', -5); cue(wi(8) + 0.2, 'tick', -6); cue(H2, 'whoosh', -5); cue(wi(10), 'thud', -6); cue(wi(11), 'pop', -8); cue(wi(13), 'pop', -8); cue(wi(14), 'pop', -8);
-  cue(H3, 'whoosh', -5); cue(wi(17), 'thud', -5); cue(wi(18), 'thud', -8); cue(wi(18) + 0.25, 'thud', -8); cue(wi(20), 'thud', -6); cue(wi(25), 'tick', -6); cue(H4, 'whoosh', -4); cue(wi(27), 'thud', -4); cue(wi(29) + 0.15, 'tick', -5); cue(wi(31), 'stamp', -2);
+  cue(H3, 'whoosh', -5); cue(wi(17), 'thud', -5); cue(wi(18), 'thud', -8); cue(wi(18) + 0.25, 'thud', -8); cue(wi(20), 'thud', -6); cue(wi(25) - 0.1, 'tick', -6); cue(H4, 'whoosh', -4); cue(wi(27), 'thud', -4); cue(wi(29) + 0.15, 'tick', -5); cue(wi(31), 'stamp', -2);
   kick(wi(8), 0.4, 0.5); kick(wi(31), 0.8, 0.8);
   const DIA = { hair: 'panjang', hairCol: '#4a2a1a', top: '#e8607a', pants: '#3a3f7a' };
   const KOP = { nama: 'KABAR HATI', tanggal: 'Edisi malam ini', edisi: 'Rubrik: Dia' };
@@ -46,7 +46,7 @@
     const isi = 0.15 + 0.85 * lin(t, wi(18), Math.max(0.6, wi(20) - wi(18))); c.strokeRect(690, 630, 120, 380); c.fillStyle = isi > 0.9 ? '#b3261e' : N.TINTA; c.fillRect(690, 630 + 380 * (1 - isi), 120, 380 * isi);
     if (t >= wi(20)) txt(c, 'PENUH', 750, 1066, { size: 62, font: 'Playfair Display', weight: 900, color: '#b3261e', scale: pop(t, wi(20)) });
     if (t >= wi(23) - 0.1) txt(c, 'TAKUT JADI BEBAN', 470, 1220, Object.assign({ size: 82, scale: pop(t, wi(23) - 0.1) }, SERIF));
-    N.lingkarMerah(c, 734, 1222, 158, 62, lin(t, wi(25), 0.4));
+    N.lingkarMerah(c, 734, 1222, 158, 62, lin(t, wi(25) - 0.1, 0.3));
   }
   function h4(c, t) {                                                                    // "Jadi diamnya bukan tenang. Diamnya, penuh."
     N.kepala(c, KOP); N.judul(c, ['DIAMNYA'], 400, t - wi(27) + 0.1, { size: 190 });

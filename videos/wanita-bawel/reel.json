@@ -4,7 +4,7 @@
  "language": "id",
  "presenter": false,
  "chrome": false,
- "tail": 1.4,
+ "tail": 0.4,
  "captions": {
   "font": "Playfair Display",
   "weight": 800,
