@@ -1,0 +1,14 @@
+{
+  "style": "canvas2d",
+  "name": "kartun",
+  "presenter": false,
+  "chrome": false,
+  "tail": 0.4,
+  "captions": {
+    "emphasize": []
+  },
+  "theme": {
+    "accent": "#2F6BFF"
+  },
+  "language": "en"
+}
