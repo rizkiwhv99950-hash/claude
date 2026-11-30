@@ -42,4 +42,10 @@ if (fs.existsSync(skillMd)) {
   let last = -1; L.forEach((l, i) => { if (/^\| `[a-z0-9-]+` \|/.test(l)) last = i; });
   if (last >= 0) { L.splice(last + 1, 0, ...LIST.map(row)); fs.writeFileSync(skillMd, L.join('\n')); }
 }
+
+// naskah bahasa Indonesia: arahkan langkah naskah ke skill naskah-santai (sekali saja)
+if (fs.existsSync(skillMd)) {
+  let t = fs.readFileSync(skillMd, 'utf8'); const baris = '**Indonesian scripts.** When you write or rewrite a script, hook, caption or on-screen text in Indonesian, follow the `naskah-santai` skill: everyday spoken Indonesian, and key words people actually say in that situation ("lagi stres", not an invented metaphor). Run its `scripts/cek_naskah.py` after `guion.py`. On-screen words must match the spoken words.';
+  if (!t.includes('naskah-santai')) { t = t.replace(/\n## 5\. Project and voice/, '\n' + baris + '\n\n## 5. Project and voice'); fs.writeFileSync(skillMd, t); }
+}
 console.log(`terpasang: ${LIST.length} format tambahan → ${SKILL}\n${LIST.map(f => '  ' + f.id.padEnd(12) + f.nombre).join('\n')}\ntotal di katalog: ${cat.formatos.length} format. Cek: node ${path.join(SKILL, 'tools/reel.mjs')} formats`);
