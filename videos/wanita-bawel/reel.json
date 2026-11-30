@@ -1,0 +1,30 @@
+{
+ "style": "canvas2d",
+ "name": "wanita-bawel",
+ "language": "id",
+ "presenter": false,
+ "chrome": false,
+ "tail": 1.4,
+ "captions": {
+  "font": "Playfair Display",
+  "weight": 800,
+  "color": "#f3e9d2",
+  "emphasis": "#ffcf5a",
+  "size": 70,
+  "y": 300,
+  "emphasize": [
+   "bawel",
+   "diam",
+   "senang",
+   "bahagia",
+   "menumpuk",
+   "beban",
+   "tenang",
+   "penuh"
+  ]
+ },
+ "theme": {
+  "accent": "#d3202c"
+ },
+ "format": "koran"
+}

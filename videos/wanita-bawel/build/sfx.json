@@ -1,0 +1,92 @@
+[
+ {
+  "t": 0.05,
+  "name": "whoosh",
+  "gain": -5
+ },
+ {
+  "t": 1.218,
+  "name": "thud",
+  "gain": -5
+ },
+ {
+  "t": 3.691,
+  "name": "tick",
+  "gain": -6
+ },
+ {
+  "t": 3.782,
+  "name": "whoosh",
+  "gain": -5
+ },
+ {
+  "t": 4.545,
+  "name": "thud",
+  "gain": -6
+ },
+ {
+  "t": 5.118,
+  "name": "pop",
+  "gain": -8
+ },
+ {
+  "t": 5.886,
+  "name": "pop",
+  "gain": -8
+ },
+ {
+  "t": 6.25,
+  "name": "pop",
+  "gain": -8
+ },
+ {
+  "t": 7.15,
+  "name": "whoosh",
+  "gain": -5
+ },
+ {
+  "t": 7.914,
+  "name": "thud",
+  "gain": -5
+ },
+ {
+  "t": 8.4,
+  "name": "thud",
+  "gain": -8
+ },
+ {
+  "t": 8.65,
+  "name": "thud",
+  "gain": -8
+ },
+ {
+  "t": 9.623,
+  "name": "thud",
+  "gain": -6
+ },
+ {
+  "t": 11.568,
+  "name": "tick",
+  "gain": -6
+ },
+ {
+  "t": 11.9,
+  "name": "whoosh",
+  "gain": -4
+ },
+ {
+  "t": 12.664,
+  "name": "thud",
+  "gain": -4
+ },
+ {
+  "t": 13.705,
+  "name": "tick",
+  "gain": -5
+ },
+ {
+  "t": 14.941,
+  "name": "stamp",
+  "gain": -2
+ }
+]
