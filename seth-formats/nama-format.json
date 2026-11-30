@@ -1,12 +1,47 @@
 {
- "papel": {"nombre": "Guntingan Kertas", "linea": "Tokoh dan latar dari kertas sobek, dengan takarir di potongan kertas.", "sirve": "Fakta unik, tubuh manusia, edukasi, hal sehari-hari."},
- "maqueta": {"nombre": "Maket Mini", "linea": "Dunia miniatur 3D tempat kamu melihat sistemnya bekerja.", "sirve": "Sistem, kota, proses, cara sesuatu sampai ke rumahmu."},
- "viaje-3d": {"nombre": "Jelajah 3D", "linea": "Kamera menjelajah ruang atau alam dan membuat skalanya terasa.", "sirve": "Luar angkasa, alam, jarak, ukuran yang sulit dibayangkan."},
- "numeros": {"nombre": "Angka Melesat", "linea": "Satu angka raksasa tumbuh di layar gelap, dengan cerita di baliknya.", "sirve": "Ekonomi, perbandingan, peringkat. Bandingkan dan ceritakan, jangan menasihati."},
- "pantalla-dividida": {"nombre": "Layar Kembar", "linea": "Cerita bergambar di atas, permainan balok buatan sendiri di bawah.", "sirve": "Cerita dengan hook kuat. Format dengan bukti paling sedikit: uji dulu dengan reel percobaan."},
- "plastilina": {"nombre": "Plastisin", "linea": "Tokoh bulat seperti dari plastisin, berwajah dan bertekstur.", "sirve": "Kesehatan, kebiasaan, sains sederhana. Jelaskan, jangan menyarankan."},
- "sombras": {"nombre": "Wayang Bayang", "linea": "Siluet hitam di depan cahaya hangat, seperti panggung wayang.", "sirve": "Dongeng, legenda, kisah gelap. Peminatnya belum terbukti: uji dulu."},
- "mapa": {"nombre": "Peta Tua", "linea": "Perkamen dengan tinta yang menggambar sendiri dan garis merah yang terus maju.", "sirve": "Perjalanan, rute, penaklukan, migrasi, rantai pasok."},
- "retro": {"nombre": "Game Jadul", "linea": "Game piksel buatan sendiri: jagoan, bos, nyawa dan level.", "sirve": "Topik apa pun sebagai pertarungan: masalah, level-levelnya, dan senjata yang mengalahkannya."},
- "tablero": {"nombre": "Papan Detektif", "linea": "Papan gabus di ruang gelap, dengan dokumen dan benang merah.", "sirve": "Kasus nyata, misteri, cerita yang kepingannya saling terhubung."}
+ "papel": {
+  "nombre": "Guntingan Kertas",
+  "linea": "Tokoh dan latar dari kertas sobek, dengan takarir di potongan kertas.",
+  "sirve": "Fakta unik, tubuh manusia, edukasi, hal sehari-hari."
+ },
+ "maqueta": {
+  "nombre": "Maket Mini",
+  "linea": "Dunia miniatur 3D tempat kamu melihat sistemnya bekerja.",
+  "sirve": "Sistem, kota, proses, cara sesuatu sampai ke rumahmu."
+ },
+ "viaje-3d": {
+  "nombre": "Jelajah 3D",
+  "linea": "Kamera menjelajah ruang atau alam dan membuat skalanya terasa.",
+  "sirve": "Luar angkasa, alam, jarak, ukuran yang sulit dibayangkan."
+ },
+ "numeros": {
+  "nombre": "Angka Melesat",
+  "linea": "Satu angka raksasa tumbuh di layar gelap, dengan cerita di baliknya.",
+  "sirve": "Ekonomi, perbandingan, peringkat. Bandingkan dan ceritakan, jangan menasihati."
+ },
+ "pantalla-dividida": {
+  "nombre": "Layar Kembar",
+  "linea": "Cerita bergambar di atas, permainan balok buatan sendiri di bawah.",
+  "sirve": "Cerita dengan hook kuat. Format dengan bukti paling sedikit: uji dulu dengan reel percobaan."
+ },
+ "plastilina": {
+  "nombre": "Plastisin",
+  "linea": "Tokoh bulat seperti dari plastisin, berwajah dan bertekstur.",
+  "sirve": "Kesehatan, kebiasaan, sains sederhana. Jelaskan, jangan menyarankan."
+ },
+ "mapa": {
+  "nombre": "Peta Tua",
+  "linea": "Perkamen dengan tinta yang menggambar sendiri dan garis merah yang terus maju.",
+  "sirve": "Perjalanan, rute, penaklukan, migrasi, rantai pasok."
+ },
+ "retro": {
+  "nombre": "Game Jadul",
+  "linea": "Game piksel buatan sendiri: jagoan, bos, nyawa dan level.",
+  "sirve": "Topik apa pun sebagai pertarungan: masalah, level-levelnya, dan senjata yang mengalahkannya."
+ },
+ "tablero": {
+  "nombre": "Papan Detektif",
+  "linea": "Papan gabus di ruang gelap, dengan dokumen dan benang merah.",
+  "sirve": "Kasus nyata, misteri, cerita yang kepingannya saling terhubung."
+ }
 }

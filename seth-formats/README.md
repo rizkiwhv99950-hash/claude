@@ -71,13 +71,14 @@ Pemasang juga menambal 10 format bawaan di tempat (file kit aslinya tidak disali
 | `numeros` | Angka Melesat | Growing numbers |
 | `pantalla-dividida` | Layar Kembar | Split screen |
 | `plastilina` | Plastisin | Clay |
-| `sombras` | Wayang Bayang | Shadow theater |
+| `wayang` | Wayang Kulit | Shadow theater (`sombras`), diganti kit baru buatan sendiri |
 | `mapa` | Peta Tua | Old map |
 | `retro` | Game Jadul | Retro video game |
 | `tablero` | Papan Detektif | Investigation board |
 
 - Nama dan uraian di katalog berbahasa Indonesia (`nama-format.json`). `id` tidak berubah.
-- Pemeran bersama (`KT.orang`, `KT.hati`, `KT.otak`, `KT.koin`) ikut dimuat di enam format 2D: `papel`, `numeros`, `sombras`, `mapa`, `retro`, `tablero`.
+- Pemeran bersama (`KT.orang`, `KT.hati`, `KT.otak`, `KT.koin`) ikut dimuat di lima format 2D: `papel`, `numeros`, `mapa`, `retro`, `tablero`.
+- Format `wayang` (Wayang Kulit, wayang berbentuk orang) menggantikan `sombras` di katalog. Kit lama tetap ada di folder skill, hanya tidak lagi terdaftar.
 - Panduan tiap format mendapat catatan: naskah Indonesia mengikuti skill `naskah-santai`.
 
 Lisensi seth-scorer mengizinkan mengubah skill untuk pemakaian sendiri, tetapi melarang membagikan file-filenya atau menaruhnya di repositori. Karena itu repo ini hanya berisi tambahan buatan sendiri, bukan salinan skill.

@@ -25,13 +25,15 @@ for (const f of LIST) {
   const img = path.join(HERE, 'img', f.id + '.jpg');
   if (fs.existsSync(img)) { fs.copyFileSync(img, path.join(SKILL, 'catalogo/img', f.id + '.jpg')); fs.copyFileSync(img, path.join(kit, 'prueba.jpg')); }
   const entry = { id: f.id, engine: 'canvas2d', filtros: f.filtros, reel, nombre: f.nombre, linea: f.linea, sirve: f.sirve, imagen_tipo: 'cuadro' };
-  const i = cat.formatos.findIndex(x => x.id === f.id); if (i >= 0) cat.formatos[i] = entry; else cat.formatos.push(entry);
+  let i = cat.formatos.findIndex(x => x.id === f.id); if (i < 0 && f.ganti) i = cat.formatos.findIndex(x => x.id === f.ganti);   // f.ganti: format ini menggantikan format lama di posisi yang sama
+  if (i >= 0) cat.formatos[i] = entry; else cat.formatos.push(entry);
+  if (f.ganti) cat.formatos = cat.formatos.filter(x => x.id !== f.ganti);
 }
 w(catF, JSON.stringify(cat, null, 1));
 
 // ── 10 format bawaan: nama dan uraian baru (bahasa Indonesia), pemeran bersama, catatan panduan. File kit aslinya tidak disalin ke sini: hanya ditambal di tempat.
 const NAMA = JSON.parse(fs.readFileSync(path.join(HERE, 'nama-format.json'), 'utf8'));
-const PEMERAN = ['papel', 'numeros', 'sombras', 'mapa', 'retro', 'tablero'];   // kit canvas2d yang memuat adegan dari scenes/
+const PEMERAN = ['papel', 'numeros', 'mapa', 'retro', 'tablero'];   // kit canvas2d yang memuat adegan dari scenes/
 {
   const c2 = JSON.parse(fs.readFileSync(catF, 'utf8'));
   for (const f of c2.formatos) { const n = NAMA[f.id]; if (!n) continue; if (!f.nombre_asli) f.nombre_asli = f.nombre; Object.assign(f, n); }
@@ -72,5 +74,12 @@ if (fs.existsSync(skillMd)) {
 if (fs.existsSync(skillMd)) {
   let t = fs.readFileSync(skillMd, 'utf8'); const baris = '**Indonesian scripts.** When you write or rewrite a script, hook, caption or on-screen text in Indonesian, follow the `naskah-santai` skill: everyday spoken Indonesian, and key words people actually say in that situation ("lagi stres", not an invented metaphor). Run its `scripts/cek_naskah.py` after `guion.py`. On-screen words must match the spoken words.';
   if (!t.includes('naskah-santai')) { t = t.replace(/\n## 5\. Project and voice/, '\n' + baris + '\n\n## 5. Project and voice'); fs.writeFileSync(skillMd, t); }
+}
+
+// tabel SKILL.md mengikuti urutan dan isi katalog
+if (fs.existsSync(skillMdAwal)) {
+  const L = fs.readFileSync(skillMdAwal, 'utf8').split('\n'), idx = L.map((l, i) => /^\| `[a-z0-9-]+` \|/.test(l) ? i : -1).filter(i => i >= 0);
+  if (idx.length) { const lama = {}; idx.forEach(i => { lama[L[i].match(/^\| `([a-z0-9-]+)` \|/)[1]] = L[i]; }); const baru = JSON.parse(fs.readFileSync(catF, 'utf8')).formatos.map(f => (LIST.some(x => x.id === f.id) || NAMA[f.id] || !lama[f.id]) ? `| \`${f.id}\` | ${f.nombre} | ${f.engine} | ${f.sirve} | yes | real frame |` : lama[f.id]);
+    L.splice(idx[0], idx[idx.length - 1] - idx[0] + 1, ...baru); fs.writeFileSync(skillMdAwal, L.join('\n')); }
 }
 console.log(`terpasang: ${LIST.length} format tambahan → ${SKILL}\n${LIST.map(f => '  ' + f.id.padEnd(12) + f.nombre).join('\n')}\ntotal di katalog: ${cat.formatos.length} format. Cek: node ${path.join(SKILL, 'tools/reel.mjs')} formats`);
