@@ -2,6 +2,8 @@
 //   KT.kertas.orang  (pria / wanita dewasa)   KT.kertas.hati  (Si Hati)   KT.kertas.koin  (Si Koin)   Si Otak = PK.brain bawaan kit
 //   Latar: KT.kertas.kamar · kafe · kantor · layarHP (+ pesan untuk gelembung chat)     KT.kertas.balon (balon ucapan kertas)
 //   Properti: KT.kertas.hp · dompet · kalender · amplop · uang · kopi · meja
+//   Origami (tepi lurus, bidang lipatan dua nada): faset · bangau · perahu · pesawat (+ terbang) · kupu · hatiLipat · gunungLipat · matahariLipat · latar lipatan · buka (lembar yang membuka lipatannya)
+//   Pemeran juga berlipat: baju orang punya bidang lipatan (st.lipat: false untuk mematikan), Si Hati punya garis lipat tengah.
 // Dimuat SETELAH paper_kit.js. Semua fungsi murni dari t. Tiap potongan memakai seed tetap supaya tepinya tidak bergetar.
 KT.kertas = (() => {
   const D = Math.PI / 180, pal = PK.pal, G = PK.geo, KECIL = { rim: false, small: true };
@@ -41,6 +43,8 @@ KT.kertas = (() => {
     if (wn && st.rok !== false) PK.paper(K, [[-100, -330], [100, -330], [138, -150], [-138, -150]], P.celana, { seed: 207, amp: 2 });
     const hK = lengan(-1, lK, 210);
     PK.paper(K, [[-112, -585], [112, -585], [128, -290], [-128, -290]], P.baju, { seed: 215, amp: 2.2, tone: true });
+    if (st.lipat !== false) { PK.paper(K, [[-112, -585], [30, -585], [-124, -330]], 'rgba(255,255,255,0.16)', { seed: 213, raw: true, rim: false, shadow: 0, small: true }); PK.paper(K, [[112, -585], [128, -290], [20, -290]], 'rgba(20,15,40,0.10)', { seed: 214, raw: true, rim: false, shadow: 0, small: true }); PK.line(K, [[30, -585], [-124, -330]], 2.5, 'rgba(20,15,40,0.2)', { shadow: 0, raw: true, seed: 5 }); PK.line(K, [[112, -585], [20, -290]], 2.5, 'rgba(20,15,40,0.2)', { shadow: 0, raw: true, seed: 5 });
+      if (wn && st.rok !== false) for (const rx of [-50, 0, 50]) PK.line(K, [[rx * 0.7, -326], [rx * 1.3, -154]], 2.5, 'rgba(20,15,40,0.2)', { shadow: 0, raw: true, seed: 5 }); }
     if (!wn) PK.rect(K, -52, -420, 104, 50, 12, 'rgba(0,0,0,0.14)', { seed: 216, rim: false, small: true, shadow: 0 });
     PK.ellipse(K, 0, -585, 74, 24, 'rgba(0,0,0,0.16)', { seed: 217, rim: false, small: true, shadow: 0 });
     const hN = lengan(1, lN, 220);
@@ -61,6 +65,7 @@ KT.kertas = (() => {
     for (const sx of [-1, 1]) { PK.limb(K, [[sx * 46, 96], [sx * 56, 176]], 16, pal.ink, { seed: 401 + sx, rim: false, small: true }); PK.ellipse(K, sx * 66, 186, 34, 17, pal.star, { seed: 403 + sx, small: true });
       const hx = sx * (150 + 20 * up), hy = 20 - 150 * up; PK.limb(K, [[sx * 110, -6], [hx, hy]], 16, pal.ink, { seed: 405 + sx, rim: false, small: true }); PK.ellipse(K, hx, hy, 24, 24, pal.glove, { seed: 407 + sx, small: true }); }
     PK.heart(K, 0, 20, 2.6, st.warna || pal.pain, { seed: 410, amp: 2, tone: true });
+    if (st.lipat !== false) { K.save(); K.beginPath(); K.rect(0, -200, 200, 400); K.clip(); PK.heart(K, 0, 20, 2.6, 'rgba(20,15,40,0.12)', { seed: 410, amp: 2, rim: false, shadow: 0 }); K.restore(); PK.line(K, [[0, -84], [0, 96]], 2.5, 'rgba(20,15,40,0.22)', { shadow: 0, raw: true, seed: 5 }); }
     K.translate(0, -24); wajah(K, 92, Object.assign({ mouth: 'tawa' }, st)); K.restore();
   }
   // koin(K, x, y, s, st): Si Koin dari kertas, pusat di (x, y), garis tengah ≈ 240 px. st: t, takut, senang, tanda ('Rp'), kurus (0..1 koin menipis)
@@ -169,5 +174,76 @@ KT.kertas = (() => {
   // meja(K, x, y, w, col): meja bundar kafe (permukaan di x, y)
   function meja(K, x, y, w = 420, col = '#c98a5a') { PK.rect(K, x - 18, y, 36, 1600 - y, 6, '#7a4f2c', { seed: 997 }); PK.ellipse(K, x, 1596, w * 0.3, 20, '#7a4f2c', { seed: 998 }); PK.ellipse(K, x, y, w / 2, 30, col, { seed: 999, amp: 2 }); }
   const cl = v => Math.min(1, Math.max(0, v));
-  return { wajah, orang, hati, koin, kamar, balon, kafe, kantor, layarHP, pesan, uang, hp, dompet, kalender, amplop, kopi, meja };
+
+  // ════════ ORIGAMI: kertas lipat bertepi lurus dan tajam (kebalikan tepi sobek), dengan bidang lipatan dua nada dan garis lipat ════════
+  const ton = (hex, f) => { const v = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); return 'rgb(' + v.map(x => Math.round(f > 0 ? x + (255 - x) * f : x * (1 + f))).join(',') + ')'; };
+  const LP = { raw: true, rim: false }, LB = { raw: true, rim: false, shadow: 0, small: true };
+  const garisLipat = (K, a, b, al = 0.2) => PK.line(K, [a, b], 2.5, `rgba(20,15,40,${al})`, { shadow: 0, raw: true, seed: 5 });
+  // faset(K, pts, col, bidang, lipatan, o): bentuk origami. bidang = [[pts, nada]] (nada -0.3 gelap … 0.3 terang), lipatan = [[a, b]] garis lipat
+  function faset(K, pts, col, bidang = [], lipatan = [], o = {}) {
+    PK.paper(K, pts, col, Object.assign({ seed: 1001 }, LP, o)); bidang.forEach(([q, n], i) => PK.paper(K, q, ton(col, n), Object.assign({ seed: 1002 + i }, LB))); lipatan.forEach(([a, b]) => garisLipat(K, a, b));
+  }
+  // bangau(K, x, y, s, st): bangau origami, pusat badan di (x, y), ≈ 370 px lebar. st: t (kepak sayap), warna, flip, kepak (false = sayap diam)
+  function bangau(K, x, y, s, st = {}) {
+    const col = st.warna || '#fffaf0', f = st.kepak === false ? 0.2 : (Math.sin((st.t || 0) * 7 + (st.seed || 0)) + 1) / 2, wy = lerp(-175, 40, f);
+    K.save(); K.translate(x, y + Math.sin((st.t || 0) * 2 + (st.seed || 0)) * 8 * s); K.scale(s * (st.flip || 1), s);
+    PK.paper(K, [[-30, 8], [50, 8], [78, wy * 0.82]], ton(col, -0.22), Object.assign({ seed: 1010 }, LP));
+    faset(K, [[60, 10], [178, -92], [108, 4]], col, [[[[60, 10], [178, -92], [96, -30]], -0.12]], [], { seed: 1011 });
+    faset(K, [[-60, 10], [-150, -112], [-116, -18]], col, [[[[-60, 10], [-150, -112], [-96, -40]], 0.1]], [], { seed: 1012 }); PK.paper(K, [[-150, -112], [-206, -90], [-148, -86]], ton(col, -0.3), Object.assign({ seed: 1013 }, LB));
+    faset(K, [[-62, 10], [62, 10], [0, 74]], col, [[[[0, 10], [62, 10], [0, 74]], -0.16]], [[[0, 10], [0, 74]]], { seed: 1014 });
+    faset(K, [[-44, 10], [42, 10], [16, wy]], col, [[[[0, 10], [42, 10], [16, wy]], -0.08]], [[[0, 10], [16, wy]]], { seed: 1015 }); K.restore();
+  }
+  // perahu(K, x, y, s, st): perahu kertas (alas di x, y), bergoyang. st: t, warna
+  function perahu(K, x, y, s, st = {}) {
+    const col = st.warna || '#fffaf0', t = st.t || 0; K.save(); K.translate(x, y + Math.sin(t * 2.2) * 6 * s); K.rotate(Math.sin(t * 1.6) * 0.05); K.scale(s, s);
+    faset(K, [[-62, -70], [62, -70], [0, -190]], col, [[[[0, -70], [62, -70], [0, -190]], -0.14]], [[[0, -70], [0, -190]]], { seed: 1020 });
+    faset(K, [[-170, -74], [170, -74], [96, 0], [-96, 0]], col, [[[[0, -74], [170, -74], [96, 0], [0, 0]], -0.12], [[[-170, -74], [-62, -70], [-96, 0]], 0.1]], [[[0, -74], [0, 0]], [[-62, -70], [-96, 0]], [[62, -70], [96, 0]]], { seed: 1021 }); K.restore();
+  }
+  // pesawat(K, x, y, s, st): pesawat kertas menghadap kanan, pusat di (x, y). st: rot (derajat), warna, flip
+  function pesawat(K, x, y, s, st = {}) {
+    const col = st.warna || '#fffaf0'; K.save(); K.translate(x, y); K.rotate((st.rot || 0) * D); K.scale(s * (st.flip || 1), s);
+    PK.paper(K, [[160, 0], [-70, 0], [-96, 44]], ton(col, -0.3), Object.assign({ seed: 1030 }, LP));
+    faset(K, [[160, 0], [-130, -78], [-70, 0]], col, [], [], { seed: 1031 }); faset(K, [[160, 0], [-70, 0], [-130, 62]], ton(col, -0.12), [], [[[160, 0], [-70, 0]]], { seed: 1032 }); K.restore();
+  }
+  // terbang(t, t0, dari, ke, d): lintasan melengkung pesawat/bangau dari titik ke titik: {x, y, rot, ada}
+  function terbang(t, t0, dari, ke, d = 1.2) { const u = cl((t - t0) / d), e = u * u * (3 - 2 * u), h = -Math.abs(ke[0] - dari[0]) * 0.22, x = lerp(dari[0], ke[0], e), y = lerp(dari[1], ke[1], e) + h * Math.sin(e * Math.PI), dx = (ke[0] - dari[0]), dy = (ke[1] - dari[1]) + h * Math.PI * Math.cos(e * Math.PI); return { x, y, rot: Math.atan2(dy, dx) / D, ada: t >= t0 && u < 1 }; }
+  // kupu(K, x, y, s, st): kupu-kupu origami mengepak. st: t, warna
+  function kupu(K, x, y, s, st = {}) {
+    const col = st.warna || '#ffd54a', t = st.t || 0, k = 0.25 + 0.75 * Math.abs(Math.sin(t * 9 + (st.seed || 0))); K.save(); K.translate(x + Math.sin(t * 1.7 + (st.seed || 0)) * 20 * s, y + Math.cos(t * 2.3 + (st.seed || 0)) * 14 * s); K.rotate(Math.sin(t * 1.3) * 0.2); K.scale(s, s);
+    for (const sx of [-1, 1]) { K.save(); K.scale(sx * k, 1); faset(K, [[0, -8], [96, -84], [84, 6]], col, [[[[0, -8], [84, 6], [60, -30]], -0.14]], [], { seed: 1040 }); faset(K, [[0, 0], [70, 14], [50, 78]], ton(col, -0.08), [], [], { seed: 1041 }); K.restore(); }
+    PK.paper(K, [[-7, -40], [7, -40], [5, 60], [-5, 60]], ton(col, -0.4), Object.assign({ seed: 1042 }, LB)); K.restore();
+  }
+  // hatiLipat(K, x, y, s, st): hati origami, pusat di (x, y), ≈ 220 px lebar. st: warna, rot, denyut (t)
+  function hatiLipat(K, x, y, s, st = {}) {
+    const col = st.warna || pal.pain, q = s * (1 + (st.denyut != null ? 0.05 * Math.sin(st.denyut * 7) : 0)); K.save(); K.translate(x, y); K.rotate((st.rot || 0) * D); K.scale(q, q);
+    faset(K, [[0, 100], [-112, -8], [-112, -60], [-72, -100], [-30, -100], [0, -66], [30, -100], [72, -100], [112, -60], [112, -8]], col,
+      [[[[0, 100], [112, -8], [112, -60], [72, -100], [30, -100], [0, -66]], -0.14], [[[-112, -60], [-72, -100], [-72, -60]], 0.18], [[[112, -60], [72, -100], [72, -60]], 0.05], [[[-30, -100], [0, -66], [-30, -66]], 0.12]], [[[0, -66], [0, 100]], [[-112, -8], [0, -66]], [[112, -8], [0, -66]]], { seed: 1050 }); K.restore();
+  }
+  // gunungLipat(K, alas, daftar): gunung origami. daftar = [[x, lebar, tinggi, warna, salju]]
+  function gunungLipat(K, alas, daftar) {
+    daftar.forEach(([x, w, h, col, salju], i) => { faset(K, [[x - w / 2, alas], [x + w / 2, alas], [x + w * 0.06, alas - h]], col, [[[[x + w * 0.1, alas], [x + w / 2, alas], [x + w * 0.06, alas - h]], -0.16]], [[[x + w * 0.1, alas], [x + w * 0.06, alas - h]]], { seed: 1060 + i });
+      if (salju !== false) faset(K, [[x + w * 0.06, alas - h], [x - w * 0.13, alas - h * 0.62], [x - w * 0.03, alas - h * 0.7], [x + w * 0.07, alas - h * 0.6], [x + w * 0.16, alas - h * 0.7], [x + w * 0.2, alas - h * 0.66]], '#fffaf0', [[[[x + w * 0.06, alas - h], [x + w * 0.07, alas - h * 0.6], [x + w * 0.16, alas - h * 0.7], [x + w * 0.2, alas - h * 0.66]], -0.1]], [], { seed: 1070 + i, shadow: 0, small: true }); });
+  }
+  // matahariLipat(K, x, y, r, t, col): matahari origami: baling segi delapan dua nada yang berputar pelan
+  function matahariLipat(K, x, y, r, t, col = '#ffd54a') { K.save(); K.translate(x, y); K.rotate(t * 0.15); for (let i = 0; i < 8; i++) { const a = i * 45 * D, b = (i + 1) * 45 * D; PK.paper(K, [[0, 0], [Math.cos(a) * r, Math.sin(a) * r], [Math.cos(a + 22.5 * D) * r * 1.22, Math.sin(a + 22.5 * D) * r * 1.22], [Math.cos(b) * r, Math.sin(b) * r]], ton(col, i % 2 ? -0.12 : 0.12), Object.assign({ seed: 1080 + i }, i ? LB : LP)); } K.restore(); }
+  // lipatan(K, t, {langit, tanah, gunung}): latar luar ruang origami: langit, matahari lipat, gunung berbidang, bangau terbang, tanah berlipat kipas. Lantai di y 1560.
+  function lipatan(K, t, o = {}) {
+    PK.bg.wall(K, t, o.langit || '#bfe6f2', { floor: false }); matahariLipat(K, 840, 700, 86, t);
+    gunungLipat(K, 1562, o.gunung || [[250, 620, 560, '#7fb7a6'], [800, 700, 430, '#5f9f93'], [540, 520, 330, '#9ccdb9', false]]);
+    for (let i = 0; i < 3; i++) bangau(K, ((t * (60 + i * 22) + i * 420) % 1500) - 200, 640 + i * 120 + (i % 2) * 40, 0.34 + i * 0.07, { t: t + i, seed: i * 2 });
+    const tn = o.tanah || '#8fd08a'; for (let i = 0; i < 6; i++) PK.paper(K, [[-20, 1560 + i * 62], [1100, 1560 + i * 62], [1100, 1624 + i * 62], [-20, 1624 + i * 62]], ton(tn, i % 2 ? -0.1 : 0.06), Object.assign({ seed: 1090 + i }, LB, { shadow: i ? 0 : 0.6 }));
+  }
+  // buka(K, x, y, w, h, p, col, isi, o): lembar terlipat empat yang membuka (p 0 → 1): ke samping dulu, lalu ke bawah. isi(K) digambar di pusat (0, 0) setelah terbuka.
+  // Setelah terbuka tetap terlihat garis lipat silang dan dua bidang sedikit lebih gelap. o: rot, lipatSudut (true = sudut kanan atas terlipat)
+  function buka(K, x, y, w, h, p, col, isi, o = {}) {
+    if (p <= 0) return; const a = cl(p * 2), b = cl(p * 2 - 1), hw = w / 2, hh = h / 2; K.save(); K.translate(x, y); K.rotate((o.rot || 0) * D);
+    const kuad = (qx, qy, n, sd) => PK.paper(K, [[qx, qy], [qx + hw, qy], [qx + hw, qy + hh], [qx, qy + hh]], ton(col, n), Object.assign({ seed: sd }, LB));
+    K.save(); K.shadowColor = 'rgba(35,30,55,0.3)'; K.shadowBlur = 16; K.shadowOffsetY = 10; K.fillStyle = col; K.fillRect(-hw, -hh, hw * (1 + a), hh * (1 + b)); K.restore();
+    kuad(-hw, -hh, 0.04, 1101); if (a > 0.03) { K.save(); K.scale(a, 1); kuad(0, -hh, -0.05 - 0.2 * (1 - a), 1102); K.restore(); }
+    if (b > 0.03) { K.save(); K.translate(0, 0); K.scale(1, b); kuad(-hw, 0, -0.07 - 0.2 * (1 - b), 1103); K.save(); K.scale(a, 1); kuad(0, 0, 0.02 - 0.2 * (1 - b), 1104); K.restore(); K.restore(); }
+    if (a > 0.5) garisLipat(K, [0, -hh], [0, -hh + hh * (1 + b)], 0.16); if (b > 0.5) garisLipat(K, [-hw, 0], [hw, 0], 0.16);
+    if (p >= 1 && o.lipatSudut !== false) { const c = Math.min(hw, hh) * 0.34; PK.paper(K, [[hw - c, -hh], [hw, -hh + c], [hw - c, -hh + c]], ton(col, -0.2), Object.assign({ seed: 1105 }, LP, { shadow: 0.7 })); }
+    if (isi && b > 0.85) { K.save(); K.globalAlpha *= cl((b - 0.85) / 0.15); isi(K); K.restore(); } K.restore();
+  }
+  return { wajah, orang, hati, koin, kamar, balon, kafe, kantor, layarHP, pesan, uang, hp, dompet, kalender, amplop, kopi, meja, ton, faset, garisLipat, bangau, perahu, pesawat, terbang, kupu, hatiLipat, gunungLipat, matahariLipat, lipatan, buka };
 })();
