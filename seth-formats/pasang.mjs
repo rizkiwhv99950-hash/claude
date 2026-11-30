@@ -1,0 +1,36 @@
+#!/usr/bin/env node
+// Pasang format tambahan ke skill seth-scorer:   node pasang.mjs [folder-skill]
+// Menyalin kit ke kits/formatos/<id>/, panduan ke guides/formatos/, gambar ke catalogo/img/, dan mendaftarkannya di catalogo/formatos.json.
+import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { fileURLToPath } from 'node:url';
+const HERE = path.dirname(fileURLToPath(import.meta.url)), SRC = path.join(HERE, 'src');
+const SKILL = path.resolve(process.argv[2] || path.join(os.homedir(), '.claude/skills/seth-scorer'));
+if (!fs.existsSync(path.join(SKILL, 'catalogo/formatos.json'))) { console.error('skill seth-scorer tidak ditemukan di ' + SKILL); process.exit(1); }
+const LIST = fs.readdirSync(SRC).filter(n => n.endsWith('.json')).map(n => JSON.parse(fs.readFileSync(path.join(SRC, n), 'utf8'))).filter(f => fs.existsSync(path.join(SRC, f.id + '.js')) && fs.existsSync(path.join(SRC, f.id + '.prueba.js'))).sort((a, b) => a.urutan - b.urutan);
+const catF = path.join(SKILL, 'catalogo/formatos.json'), cat = JSON.parse(fs.readFileSync(catF, 'utf8'));
+const w = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
+for (const f of LIST) {
+  const kit = path.join(SKILL, 'kits/formatos', f.id), pr = path.join(kit, 'prueba');
+  fs.mkdirSync(path.join(pr, 'scenes'), { recursive: true });
+  for (const d of [kit, path.join(pr, 'scenes')]) { fs.copyFileSync(path.join(SRC, 'kt_base.js'), path.join(d, 'kt_base.js')); fs.copyFileSync(path.join(SRC, f.id + '.js'), path.join(d, f.id + '.js')); }
+  fs.copyFileSync(path.join(SRC, f.id + '.prueba.js'), path.join(pr, 'scenes/prueba.js'));
+  fs.copyFileSync(path.join(SKILL, 'engines/canvas2d/template/index.html'), path.join(pr, 'index.html'));
+  const reel = Object.assign({ presenter: false, chrome: false, tail: 0.8 }, f.reel || {});
+  w(path.join(pr, 'reel.json'), JSON.stringify(Object.assign({ style: 'canvas2d', name: 'prueba', language: 'id' }, reel), null, 1));
+  w(path.join(pr, 'script.txt'), f.naskah + '\n');
+  w(path.join(pr, 'timeline.js'), `// Format ${f.id}: kt_base.js (pemeran + alat), ${f.id}.js (kit), lalu adegan Anda.\nSCENE_FILES = ['scenes/kt_base.js', 'scenes/${f.id}.js', 'scenes/prueba.js'];\nTIMELINE = () => [['utama', 0]];\nPHRASES = null;\nREADOUT = null;\n`);
+  w(path.join(kit, 'kit.json'), JSON.stringify({ format: f.id, engine: 'canvas2d', files: ['kt_base.js', f.id + '.js'], dirs: {}, template: 'prueba', remove: ['scenes/hook.js', 'scenes/middle.js'] }, null, 2));
+  w(path.join(kit, 'LEEME.md'), `# ${f.nombre}\n\nA format for the \`canvas2d\` engine. ${f.look}\nEverything is drawn with code: no images, no outside fonts, no paid services, no fixed text in the kit.\n\n## Files\n- \`kt_base.js\` (\`KT\`): shared cast and drawing tools. People: \`KT.orang\` (thick stick-style human), \`KT.stik\` (line figure), \`KT.kepala\` (head only). Mascots: \`KT.hati\` (the impulsive Heart), \`KT.otak\` (the anxious Brain), \`KT.koin\` (the Coin, money itself). Tools: \`KT.txt\`, \`KT.para\`, \`KT.label\`, \`KT.balon\`, \`KT.stiker\`, \`KT.jalur\` (progressive line), \`KT.pop\`/\`KT.ease\`/\`KT.lin\` (timing 0→1), \`KT.T(word, fallback)\` (time of a spoken word), \`KT.aman\` (Instagram safe zone).\n- \`${f.id}.js\` (\`KT.${f.ns}\`): this format's world.\n- \`prueba/\`: a complete short project on another topic, with no voice. \`prueba.jpg\` is one of its frames.\n\n## API (\`KT.${f.ns}\`)\n${f.api.map(a => '- `' + a.split(' — ')[0] + '`' + (a.includes(' — ') ? ': ' + a.split(' — ')[1] : '')).join('\n')}\n\n## How to make another video\n1. \`node tools/reel.mjs new <project> --format ${f.id}\` copies this kit and the test scene into the project. Generate the voice.\n2. Rename \`scenes/prueba.js\` to your topic and rewrite it: keep \`SC.utama = { back(T, K, t) { ... } }\`. Everything is drawn in screen space (1080×1920) inside \`back\`.\n3. Cue every event on a spoken word: \`const T_X = KT.T('word', fallbackSeconds)\`. Never hard-code seconds once the voice exists.\n4. Captions are the engine's, themed by this format in \`reel.json\`. Keep the caption zone (y ${f.capZone || '240-520'}) free of key content.\n5. Sound: \`cue(t, 'pop' | 'thud' | 'whoosh' | 'stamp' | 'tick')\`, one \`kick(t, 0.6, 0.6)\` on the biggest moment.\n\n## Rules\n${f.rules.map(r => '- ' + r).join('\n')}\n- Characters are this kit's own cast. No third-party characters, logos or footage.\n- On health and money: explain, never advise.\n`);
+  w(path.join(SKILL, 'guides/formatos', f.id + '.md'), `# Format: ${f.nombre}\n\ntargets: mode=guidance motion=3.5 big=0.7 flat_level=0.8 flat_max=0.6 lines_s=10 helpers_s=1.0\n\nThese numbers are a starting guess: this format was added later and has one short test behind it. The tools report them and never fail on them.\n\n**When to use.** ${f.sirve}\n\n**Look.** ${f.look}\n\n**Engine and kit.** canvas2d. Check \`reel formats\`: if the kit is missing, say so. The kit's \`LEEME.md\` is the detailed guide. Cast: the shared \`KT\` characters (stick-style humans, the Heart, the Brain, the Coin).\n\n**Rules.**\n${f.rules.map(r => '- ' + r).join('\n')}\n- New format with little evidence: make a short test before a series.\n`);
+  const img = path.join(HERE, 'img', f.id + '.jpg');
+  if (fs.existsSync(img)) { fs.copyFileSync(img, path.join(SKILL, 'catalogo/img', f.id + '.jpg')); fs.copyFileSync(img, path.join(kit, 'prueba.jpg')); }
+  const entry = { id: f.id, engine: 'canvas2d', filtros: f.filtros, reel, nombre: f.nombre, linea: f.linea, sirve: f.sirve, imagen_tipo: 'cuadro' };
+  const i = cat.formatos.findIndex(x => x.id === f.id); if (i >= 0) cat.formatos[i] = entry; else cat.formatos.push(entry);
+}
+w(catF, JSON.stringify(cat, null, 1));
+// halaman katalog: data tertanam
+const idx = path.join(SKILL, 'catalogo/index.html');
+if (fs.existsSync(idx)) {
+  let h = fs.readFileSync(idx, 'utf8'); const a = h.indexOf('const D='), b = h.indexOf('\n', a);
+  if (a > 0) { const line = h.slice(a, b), m = line.match(/^const D=(\{.*\});?(.*)$/s); try { const D = JSON.parse(m[1].replace(/;\s*$/, '')); D.f = cat.formatos.map(x => Object.assign({}, x, { kit: fs.existsSync(path.join(SKILL, 'kits/formatos', x.id, 'kit.json')) })); h = h.slice(0, a) + 'const D=' + JSON.stringify(D) + ';' + (m[2] || '') + h.slice(b); fs.writeFileSync(idx, h); } catch (e) { console.warn('katalog index.html tidak diubah: ' + e.message); } }
+}
+console.log(`terpasang: ${LIST.length} format tambahan → ${SKILL}\n${LIST.map(f => '  ' + f.id.padEnd(12) + f.nombre).join('\n')}\ntotal di katalog: ${cat.formatos.length} format. Cek: node ${path.join(SKILL, 'tools/reel.mjs')} formats`);

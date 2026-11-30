@@ -1,0 +1,7 @@
+{"id": "chat", "ns": "chat", "urutan": 2, "nombre": "Chat", "linea": "Seluruh layar adalah aplikasi pesan: gelembung muncul, ada yang mengetik, lalu hanya dibaca.",
+ "sirve": "Relationship drama, misunderstandings, question-and-answer, any story told as a conversation.", "filtros": ["historia", "humor"], "still": 4.6, "capZone": "1380-1620",
+ "reel": {"captions": {"font": "Nunito", "weight": 900, "color": "#ffffff", "emphasis": "#ffd23f", "size": 72, "y": 1500, "emphasize": []}, "theme": {"accent": "#ff5fa2"}},
+ "naskah": "Dia bilang, lima menit lagi. Itu tiga jam yang lalu.",
+ "look": "The whole frame is a messaging app of our own design: a header with an avatar, bubbles that pop in from their corner, a typing indicator, read ticks, time dividers. The list scrolls by itself. Captions sit on the dark panel under the input bar.",
+ "api": ["layar(K, t, {warna}) — wallpaper; call first", "pesan(K, t, daftar) — the message list: {t0, sisi: 'aku'|'dia', teks, jam, centang: 0|1|2, tDibaca}, {t0, pemisah: 'TEXT'}, {t0, t1, mengetik: true}. Scrolls automatically", "bingkai(K, t, {nama, status, ketik, avatar(c)}) — header, input bar and bottom panel; call after pesan", "notif(K, t, t0, {judul, teks, lama}) — notification banner dropping from the top"],
+ "rules": ["Every message is short enough to read in one second; the voice says more than the bubbles.", "Our own app design: never copy a real app's logo, name or exact layout.", "Use ticks, typing dots and time dividers as the punchlines."]}
