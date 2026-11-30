@@ -1,0 +1,44 @@
+{
+ "id": "analogi",
+ "ns": "analogi",
+ "urutan": 21,
+ "nombre": "Analogi berdampingan",
+ "linea": "Layar dibagi dua: hal rumit di atas, padanan sehari-hari di bawah, bergerak serempak dengan tanda sama dengan.",
+ "sirve": "Abstract ideas made concrete: inflation, interest, attachment, habits, any 'it works like...' explanation.",
+ "filtros": [
+  "como-funciona",
+  "cifras",
+  "salud"
+ ],
+ "still": 5.0,
+ "capZone": "240-500",
+ "reel": {
+  "captions": {
+   "font": "Nunito",
+   "weight": 900,
+   "color": "#ffffff",
+   "emphasis": "#ffe14d",
+   "size": 72,
+   "y": 290,
+   "emphasize": []
+  },
+  "theme": {
+   "accent": "#ff3b5c"
+  }
+ },
+ "naskah": "Inflasi itu seperti es batu di tanganmu. Tidak kamu apa-apakan pun, tetap habis.",
+ "look": "Two rounded panels on a dark ground, one above the other: the abstract thing on top, the everyday thing below, each with a coloured tab. They slide in from opposite sides, a red equals badge slams between them, and from then on both change in step, driven by the same number.",
+ "api": [
+  "belah(K, t, atas, bawah, {latar}) — the two panels: {t0, col, gambar(c, w, h, t)}; draw in panel coordinates (1000×540)",
+  "labelKiri(K, s, R, col) — tab on a panel (R = ATAS or BAWAH)",
+  "sama(K, s, p) — badge between the panels ('=' or a short word)",
+  "tautan(K, x0, y0, x1, y1, p) — dotted link between two matching things (screen coordinates)",
+  "meter(c, x, y, w, nilai, {label, nilai, col}) — a labelled bar inside a panel",
+  "ATAS, BAWAH — panel rectangles {x, y, w, h}"
+ ],
+ "rules": [
+  "Drive both panels with one shared progress value so they change together.",
+  "The everyday side has no numbers; the abstract side has one.",
+  "State where the analogy stops if it could mislead; explain, never advise."
+ ]
+}

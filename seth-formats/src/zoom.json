@@ -1,0 +1,43 @@
+{
+ "id": "zoom",
+ "ns": "zoom",
+ "urutan": 19,
+ "nombre": "Zoom bertingkat",
+ "linea": "Kamera terus masuk dari besar ke kecil: tiap tingkat satu adegan, tumbuh dari satu titik di adegan sebelumnya.",
+ "sirve": "Scale and detail: from a wallet to one receipt line, from a city to a cell, from a year to a second.",
+ "filtros": [
+  "curiosidad",
+  "cifras",
+  "como-funciona"
+ ],
+ "still": 8.5,
+ "reel": {
+  "captions": {
+   "font": "Nunito",
+   "weight": 900,
+   "color": "#2b1b3d",
+   "emphasis": "#e8203f",
+   "size": 72,
+   "y": 290,
+   "plate": "rgba(255,255,255,0.88)",
+   "emphasize": []
+  },
+  "theme": {
+   "accent": "#e8203f"
+  }
+ },
+ "naskah": "Dompetmu. Di dalamnya ada struk. Di struk itu ada satu baris: kopi, empat puluh ribu. Setiap hari.",
+ "look": "Full-frame scenes nested inside each other. A dashed red target marks a spot, the camera dives into it and the next scene grows from that point as a circle until it fills the frame. A breadcrumb trail at the bottom shows the levels. Captions sit on white plates because the background keeps changing.",
+ "api": [
+  "tingkat(K, t, daftar, {durasi}) — the nested levels: {t0, gambar(c, t), fokus: [x, y, r]}; each gambar paints the full frame; returns the current level as a number",
+  "incar(K, x, y, r, t, p) — pulsing dashed target on the focus point",
+  "jejak(K, daftar, pos) — breadcrumb trail of level names",
+  "skala(K, s, p) — scale badge, top right",
+  "PUSAT — the screen point a focus travels to"
+ ],
+ "rules": [
+  "Three or four levels per reel; start each dive half a second before its word.",
+  "Every level is a full, simple scene with one object; the focus point is a visible detail of it.",
+  "The last level holds the number or the punchline."
+ ]
+}

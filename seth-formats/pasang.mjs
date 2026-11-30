@@ -33,4 +33,13 @@ if (fs.existsSync(idx)) {
   let h = fs.readFileSync(idx, 'utf8'); const a = h.indexOf('const D='), b = h.indexOf('\n', a);
   if (a > 0) { const line = h.slice(a, b), m = line.match(/^const D=(\{.*\});?(.*)$/s); try { const D = JSON.parse(m[1].replace(/;\s*$/, '')); D.f = cat.formatos.map(x => Object.assign({}, x, { kit: fs.existsSync(path.join(SKILL, 'kits/formatos', x.id, 'kit.json')) })); h = h.slice(0, a) + 'const D=' + JSON.stringify(D) + ';' + (m[2] || '') + h.slice(b); fs.writeFileSync(idx, h); } catch (e) { console.warn('katalog index.html tidak diubah: ' + e.message); } }
 }
+
+// tabel format di SKILL.md: satu baris per format tambahan (ganti bila sudah ada)
+const skillMd = path.join(SKILL, 'SKILL.md');
+if (fs.existsSync(skillMd)) {
+  let L = fs.readFileSync(skillMd, 'utf8').split('\n'); const row = f => `| \`${f.id}\` | ${f.nombre} | canvas2d | ${f.sirve} | yes | real frame |`;
+  L = L.filter(l => !LIST.some(f => l.startsWith(`| \`${f.id}\` |`)));
+  let last = -1; L.forEach((l, i) => { if (/^\| `[a-z0-9-]+` \|/.test(l)) last = i; });
+  if (last >= 0) { L.splice(last + 1, 0, ...LIST.map(row)); fs.writeFileSync(skillMd, L.join('\n')); }
+}
 console.log(`terpasang: ${LIST.length} format tambahan → ${SKILL}\n${LIST.map(f => '  ' + f.id.padEnd(12) + f.nombre).join('\n')}\ntotal di katalog: ${cat.formatos.length} format. Cek: node ${path.join(SKILL, 'tools/reel.mjs')} formats`);

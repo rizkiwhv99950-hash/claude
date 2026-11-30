@@ -2,6 +2,9 @@
 // Semua fungsi murni dari t (deterministik). Tidak ada teks tetap, logo, atau gambar pihak ketiga.
 const KT = (() => {
   const INK = '#2b1b3d', LW = 11, rad = d => d * Math.PI / 180;
+  // huruf yang dipakai kit tapi tidak dimuat mesin secara bawaan: muat sebelum frame pertama
+  const HURUF = ['500 40px "IBM Plex Mono"', '600 40px "IBM Plex Mono"', '400 40px VT323', '600 40px "Playfair Display"', '900 40px "Playfair Display"', '800 40px "Barlow Condensed"', '700 40px Nunito', '800 40px Figtree', '400 40px Anton'];
+  try { const muat = Promise.all(HURUF.map(f => document.fonts.load(f).catch(() => {}))); if (window.READY && window.READY.then) window.READY = window.READY.then(() => muat); } catch (e) {}
   const out = (c, lw = LW, col = INK) => { c.strokeStyle = col; c.lineWidth = lw; c.lineJoin = 'round'; c.lineCap = 'round'; c.stroke(); };
   const pop = (t, t0, d = 0.3) => t < t0 ? 0 : E.outBack(clamp((t - t0) / d));          // 0 → 1 dengan pantulan
   const ease = (t, t0, d = 0.5) => E.inOutCubic(clamp((t - t0) / d));                    // 0 → 1 halus

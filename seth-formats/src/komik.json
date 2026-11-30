@@ -1,0 +1,7 @@
+{"id": "komik", "ns": "komik", "urutan": 6, "nombre": "Komik", "linea": "Halaman komik: panel membentur masuk satu per satu, dengan kata aksi dan kotak narasi.",
+ "sirve": "Funny situations, before-and-after, a short story with a punchline.", "filtros": ["humor", "historia"], "still": 5.0,
+ "reel": {"captions": {"font": "Nunito", "weight": 900, "color": "#2b1b3d", "emphasis": "#ff3b5c", "size": 74, "y": 300, "emphasize": []}, "theme": {"accent": "#ff3b5c"}},
+ "naskah": "Tanggal satu: sultan. Tanggal dua puluh: mie instan. Lagi.",
+ "look": "A cream comic page with a faint dot screen. Two to four panels slam in on their words with thick ink borders and drop shadows; inside, flat colour, speed lines or halftone dots, the stick-style cast acting big. Action words burst in jagged stars; yellow narration boxes set the time.",
+ "api": ["halaman(K, t, col) — the page; panel area y 560-1720", "panel(K, x, y, w, h, p, gambar(c, w, h), {bg, rot}) — a panel popping in (p from KT.pop); draw in panel coordinates", "titik(c, x, y, w, h, col, {r, gap, balik}) — halftone dot gradient", "garisCepat(c, cx, cy, R, col, t) — converging speed lines", "dor(K, s, x, y, p, {col, teks, size, rot}) — action word in a jagged burst", "narasi(K, s, x, y, w, p) — yellow narration box", "pikir(K, s, x, y, p, {dir}) — thought cloud; speech balloons are KT.balon"],
+ "rules": ["Two to four panels per page, read top to bottom; a new page (hard cut) for a new idea.", "One action word per page.", "Each panel holds one pose: the motion is the panel arriving and small life inside it."]}
