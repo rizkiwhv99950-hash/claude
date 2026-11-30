@@ -50,12 +50,26 @@ const PEMERAN = ['papel', 'numeros', 'mapa', 'retro', 'tablero'];   // kit canva
     const g = path.join(SKILL, 'guides/formatos', id + '.md'); if (!fs.existsSync(g)) continue; let t = fs.readFileSync(g, 'utf8'); if (t.includes('<!-- tambahan -->')) t = t.slice(0, t.indexOf('<!-- tambahan -->')).trimEnd() + '\n';
     t += `\n<!-- tambahan -->\n**Name shown to the user.** "${n.nombre}" (the id stays \`${id}\`).\n\n**Indonesian scripts.** Follow the \`naskah-santai\` skill: everyday spoken Indonesian, key words people really say, and on-screen words equal to the spoken words.\n` +
       (PEMERAN.includes(id) ? `\n**Shared cast.** \`scenes/kt_base.js\` is loaded first, so \`KT.orang\` (stick-style human), \`KT.hati\`, \`KT.otak\`, \`KT.koin\` and the \`KT\` drawing tools are available. Use them only where they fit this format's look (redraw them in its palette, or place them as cut-outs); the format's own figures come first.\n` : '');
+    if (id === 'papel') t += "\n**New identity (overrides the Look, the fonts and the captions above).** Fonts: Fredoka (all kit text, via PK.font) and Caveat Brush (hand notes). Palette in `KT.kertas.WARNA`: indigo ink, coral, teal, mustard, lilac on warm cream. Captions: `PK.captions` now draws folded paper ribbons with a two-tone folded tag on the key word (the old torn strips stay as `PK.captionsLama`). Walls: accordion-folded paper (`dindingLipat`), floors of folded strips (`lantaiLipat`). Cuts: call `KT.kertas.transisi([cut times])` once and every cut gets a paper fold-over transition. Hand notes: `coret` (marker writing) and `tempel` (sticky note). Titles open from folds (`buka`) instead of plates. The measured bar (targets) still applies.\n";
     if (id === 'papel') t += "\n**Paper cast and sets (`scenes/kertas_plus.js`, `KT.kertas`).** Adult man and woman (`orang`), the Heart (`hati`), the Coin (`koin`); the Brain is the kit's own `PK.brain`. Sets: `kamar`, `kafe`, `kantor`, `layarHP` with `pesan` for chat bubbles. Props: `hp`, `dompet`, `kalender`, `amplop`, `uang`, `kopi`, `meja`, `balon`. **Origami layer (what sets this copy apart):** straight-edged folded pieces with two-tone facets and crease lines, mixed with the torn paper: `bangau`, `perahu`, `pesawat` (+ `terbang` path), `kupu`, `hatiLipat`, `gunungLipat`, `matahariLipat`, the outdoor set `lipatan`, `faset` for your own folded shapes, and `buka` (a folded sheet that opens: use it for titles and reveals instead of a plate). Use at least one origami piece or one `buka` per scene. Read the header of `scenes/kertas_plus.js`. Characters stand on the floor at scene y 1590. Prefer this cast over the kit's kid, soldier and doctor for love, psychology and money topics.\n";
     fs.writeFileSync(g, t);
   }
   if (fs.existsSync(skillMdAwal)) { let L = fs.readFileSync(skillMdAwal, 'utf8').split('\n'); L = L.map(l => { const m = l.match(/^\| `([a-z0-9-]+)` \|/); if (!m || !NAMA[m[1]]) return l; const f = cat.formatos.find(x => x.id === m[1]); return `| \`${f.id}\` | ${f.nombre} | ${f.engine} | ${f.sirve} | yes | real frame |`; }); fs.writeFileSync(skillMdAwal, L.join('\n')); }
 }
 
+
+// ── huruf tambahan (SIL OFL): disalin ke <skill>/fonts dan didaftarkan di fonts.css (sekali)
+{
+  const FD = path.join(HERE, 'fonts'), FS = path.join(SKILL, 'fonts'), css = path.join(FS, 'fonts.css');
+  if (fs.existsSync(FD) && fs.existsSync(css)) {
+    for (const f of fs.readdirSync(FD)) fs.copyFileSync(path.join(FD, f), path.join(FS, f));
+    let c = fs.readFileSync(css, 'utf8'); const mulai = '/* seth-formats: huruf tambahan */', akhir = '/* seth-formats: akhir */';
+    if (c.includes(mulai)) c = c.slice(0, c.indexOf(mulai)) + c.slice(c.indexOf(akhir) + akhir.length);
+    const ff = [['Fredoka', 500], ['Fredoka', 600], ['Fredoka', 700], ['Caveat Brush', 400]].map(([n, wt]) => `@font-face { font-family: '${n}'; font-weight: ${wt}; src: url('${n.replace(' ', '')}-${wt}.woff2'); }`);
+    fs.writeFileSync(css, c.trimEnd() + '\n' + mulai + '\n' + ff.join('\n') + '\n' + akhir + '\n');
+    const tn = path.join(SKILL, 'THIRD-PARTY-NOTICES.txt'); if (fs.existsSync(tn) && !fs.readFileSync(tn, 'utf8').includes('Fredoka')) fs.appendFileSync(tn, '\n\nFredoka (Copyright 2016 The Fredoka Project Authors) and Caveat Brush (Copyright 2015 Google Inc.): SIL Open Font License 1.1. Texts: fonts/OFL-Fredoka.txt, fonts/OFL-CaveatBrush.txt.\n');
+  }
+}
 // ── tambahan milik sendiri untuk format bawaan: tambahan/<id>/{tambahan.json, file kit, template/} (file asli skill tidak diubah isinya)
 {
   const TB = path.join(HERE, 'tambahan');
@@ -65,6 +79,7 @@ const PEMERAN = ['papel', 'numeros', 'mapa', 'retro', 'tablero'];   // kit canva
     for (const f of tb.files || []) { fs.copyFileSync(path.join(src, f), path.join(kit, f)); if (!(k.files || []).includes(f)) k.files = [...(k.files || []), f]; }
     w(kj, JSON.stringify(k, null, 2));
     if (fs.existsSync(path.join(src, 'template'))) fs.cpSync(path.join(src, 'template'), path.join(kit, k.template || 'template'), { recursive: true, force: true });
+    const im = path.join(HERE, 'img', id + '.jpg'); if (fs.existsSync(im)) { const asli = path.join(SKILL, 'catalogo/img', id + '-asli.jpg'), tj = path.join(SKILL, 'catalogo/img', id + '.jpg'); if (fs.existsSync(tj) && !fs.existsSync(asli)) fs.copyFileSync(tj, asli); fs.copyFileSync(im, tj); }
   }
 }
 // halaman katalog: data tertanam

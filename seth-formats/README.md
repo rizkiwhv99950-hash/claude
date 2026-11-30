@@ -84,6 +84,22 @@ Pemasang juga menambal 10 format bawaan di tempat (file kit aslinya tidak disali
 
 Lisensi seth-scorer mengizinkan mengubah skill untuk pemakaian sendiri, tetapi melarang membagikan file-filenya atau menaruhnya di repositori. Karena itu repo ini hanya berisi tambahan buatan sendiri, bukan salinan skill.
 
+## Identitas baru Guntingan Kertas (`papel`)
+
+| Bagian | Sebelumnya | Sekarang |
+|---|---|---|
+| Huruf | Figtree, Nunito | **Fredoka** (semua teks kit) dan **Caveat Brush** (coretan tangan) |
+| Warna | merah muda, biru tua, kuning | tinta indigo, koral, toska, mustar, lila di atas krem hangat |
+| Takarir | potongan kertas sobek, kata kunci di kertas berwarna | **pita kertas lipat** yang terbuka per kata, ujung terlipat ke belakang; kata kunci di **label lipat dua nada** |
+| Dinding | kertas polos dengan tambalan sobek | **kertas akordeon** (lipatan vertikal terang-gelap) dengan kilau cahaya |
+| Lantai | satu lembar | **strip kertas lipat** bertingkat |
+| Judul | plat kertas | **lembar yang membuka lipatannya** |
+| Pergantian adegan | potongan langsung | **transisi lipat**: lembar berpola lipatan dengan bangau menutup layar lalu terlipat keluar |
+| Catatan | tidak ada | **coretan spidol** dan **kertas tempel** bersudut lipat |
+
+Huruf Fredoka dan Caveat Brush berlisensi SIL OFL 1.1 (teks lisensi di `fonts/`). Pemasang menyalinnya ke folder huruf skill dan mendaftarkannya di `fonts.css`.
+Gambar katalog lama disimpan sebagai `catalogo/img/papel-asli.jpg`.
+
 ## Membuat video dengan format baru
 
 ```
