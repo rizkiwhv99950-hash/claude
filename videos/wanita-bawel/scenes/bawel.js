@@ -46,7 +46,7 @@
     const isi = 0.15 + 0.85 * lin(t, wi(18), Math.max(0.6, wi(20) - wi(18))); c.strokeRect(690, 630, 120, 380); c.fillStyle = isi > 0.9 ? '#b3261e' : N.TINTA; c.fillRect(690, 630 + 380 * (1 - isi), 120, 380 * isi);
     if (t >= wi(20)) txt(c, 'PENUH', 750, 1066, { size: 62, font: 'Playfair Display', weight: 900, color: '#b3261e', scale: pop(t, wi(20)) });
     if (t >= wi(23) - 0.1) txt(c, 'TAKUT JADI BEBAN', 470, 1220, Object.assign({ size: 82, scale: pop(t, wi(23) - 0.1) }, SERIF));
-    N.lingkarMerah(c, 752, 1222, 150, 62, lin(t, wi(25), 0.4));
+    N.lingkarMerah(c, 734, 1222, 158, 62, lin(t, wi(25), 0.4));
   }
   function h4(c, t) {                                                                    // "Jadi diamnya bukan tenang. Diamnya, penuh."
     N.kepala(c, KOP); N.judul(c, ['DIAMNYA'], 400, t - wi(27) + 0.1, { size: 190 });
