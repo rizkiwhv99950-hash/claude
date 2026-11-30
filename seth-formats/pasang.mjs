@@ -54,6 +54,18 @@ const PEMERAN = ['papel', 'numeros', 'mapa', 'retro', 'tablero'];   // kit canva
   }
   if (fs.existsSync(skillMdAwal)) { let L = fs.readFileSync(skillMdAwal, 'utf8').split('\n'); L = L.map(l => { const m = l.match(/^\| `([a-z0-9-]+)` \|/); if (!m || !NAMA[m[1]]) return l; const f = cat.formatos.find(x => x.id === m[1]); return `| \`${f.id}\` | ${f.nombre} | ${f.engine} | ${f.sirve} | yes | real frame |`; }); fs.writeFileSync(skillMdAwal, L.join('\n')); }
 }
+
+// ── tambahan milik sendiri untuk format bawaan: tambahan/<id>/{tambahan.json, file kit, template/} (file asli skill tidak diubah isinya)
+{
+  const TB = path.join(HERE, 'tambahan');
+  for (const id of fs.existsSync(TB) ? fs.readdirSync(TB) : []) {
+    const src = path.join(TB, id), kit = path.join(SKILL, 'kits/formatos', id), kj = path.join(kit, 'kit.json'); if (!fs.existsSync(kj) || !fs.existsSync(path.join(src, 'tambahan.json'))) continue;
+    const tb = JSON.parse(fs.readFileSync(path.join(src, 'tambahan.json'), 'utf8')), k = JSON.parse(fs.readFileSync(kj, 'utf8'));
+    for (const f of tb.files || []) { fs.copyFileSync(path.join(src, f), path.join(kit, f)); if (!(k.files || []).includes(f)) k.files = [...(k.files || []), f]; }
+    w(kj, JSON.stringify(k, null, 2));
+    if (fs.existsSync(path.join(src, 'template'))) fs.cpSync(path.join(src, 'template'), path.join(kit, k.template || 'template'), { recursive: true, force: true });
+  }
+}
 // halaman katalog: data tertanam
 const idx = path.join(SKILL, 'catalogo/index.html');
 if (fs.existsSync(idx)) {
