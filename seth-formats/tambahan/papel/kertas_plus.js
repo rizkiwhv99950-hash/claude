@@ -1,6 +1,7 @@
 // kertas_plus.js: tambahan untuk format Guntingan Kertas (papel). Pemeran channel dalam gaya kertas sobek, memakai primitif PK.
 //   KT.kertas.orang  (pria / wanita dewasa)   KT.kertas.hati  (Si Hati)   KT.kertas.koin  (Si Koin)   Si Otak = PK.brain bawaan kit
-//   KT.kertas.kamar  (latar kamar)            KT.kertas.balon (balon ucapan kertas)
+//   Latar: KT.kertas.kamar · kafe · kantor · layarHP (+ pesan untuk gelembung chat)     KT.kertas.balon (balon ucapan kertas)
+//   Properti: KT.kertas.hp · dompet · kalender · amplop · uang · kopi · meja
 // Dimuat SETELAH paper_kit.js. Semua fungsi murni dari t. Tiap potongan memakai seed tetap supaya tepinya tidak bergetar.
 KT.kertas = (() => {
   const D = Math.PI / 180, pal = PK.pal, G = PK.geo, KECIL = { rim: false, small: true };
@@ -89,5 +90,84 @@ KT.kertas = (() => {
     K.save(); K.translate(x, y); K.rotate((o.rot || 0) * D); K.scale(p, p); PK.paper(K, [[d * 10, h / 2 - 8], [d * 54, h / 2 + 46], [d * 62, h / 2 - 8]], o.fill || '#fffaf0', { seed: 701, amp: 1 }); PK.rect(K, -w / 2, -h / 2, w, h, 26, o.fill || '#fffaf0', { seed: 702 + str.length, amp: 2 });
     PK.text(K, str, 0, size * 0.34, size, o.color || pal.ink, { rim: false, font: 'Nunito' }); K.restore();
   }
-  return { wajah, orang, hati, koin, kamar, balon };
+
+  // ════════ latar tambahan (koordinat layar, panggil di back). Lantai di y 1560. ════════
+  const lantai = (K, col, lis) => { PK.rect(K, -40, 1560, 1160, 420, 0, col, { seed: 601, amp: 3 }); PK.rect(K, -40, 1532, 1160, 36, 0, lis, { seed: 602, amp: 1.5 }); };
+  // kafe(K, t, {dinding, papan}): kafe hangat: jendela bertenda, dua lampu gantung berayun, papan menu (o.papan = judulnya)
+  function kafe(K, t, o = {}) {
+    PK.bg.wall(K, t, o.dinding || '#f3d6b3', { floor: false }); lantai(K, '#a9744c', '#fff3e2');
+    PK.rect(K, 70, 600, 420, 500, 20, '#fffaf0', { seed: 801 }); PK.rect(K, 94, 624, 372, 452, 10, '#bfe6f2', { seed: 802, rim: false, small: true, shadow: 0.4 });
+    for (const [bx, bh, c] of [[110, 190, '#8fb7c9'], [200, 260, '#7aa6ba'], [300, 170, '#9cc3d3'], [380, 230, '#86b0c2']]) PK.rect(K, bx, 1076 - bh, 74, bh, 6, c, { seed: 803 + bx, rim: false, small: true, shadow: 0 });
+    PK.line(K, [[280, 626], [280, 1074]], 12, '#fffaf0', { seed: 808, shadow: 0.4 });
+    for (let i = 0; i < 7; i++) PK.paper(K, [[60 + i * 63, 560], [123 + i * 63, 560], [123 + i * 63, 650], [91 + i * 63, 676], [60 + i * 63, 650]], i % 2 ? '#fffaf0' : '#ef5b7b', { seed: 810 + i, amp: 1.2 });
+    [[640, '#3cc9a8', 1], [900, '#ffd54a', 2]].forEach(([x, c, sd]) => { K.save(); K.translate(x, 0); K.rotate(PK.wob(t, sd, 2.2) * D); PK.line(K, [[0, 0], [0, 470]], 6, pal.ink, { seed: 820 + sd, shadow: 0.3 }); PK.paper(K, [[-72, 560], [72, 560], [40, 462], [-40, 462]], c, { seed: 822 + sd, amp: 1.6 }); PK.ellipse(K, 0, 566, 26, 18, '#fff3b0', { seed: 824 + sd, small: true }); K.restore(); });
+    PK.rect(K, 650, 690, 340, 380, 16, '#2c2950', { seed: 830 }); if (o.papan) PK.text(K, o.papan, 820, 770, 54, '#fffaf0', { rim: false, font: 'Nunito' }); for (let i = 0; i < 4; i++) { PK.line(K, [[690, 830 + i * 56], [690 + 150 + (i * 37) % 70, 830 + i * 56]], 9, 'rgba(255,250,240,0.75)', { seed: 832 + i, shadow: 0 }); PK.line(K, [[900, 830 + i * 56], [950, 830 + i * 56]], 9, '#ffd54a', { seed: 838 + i, shadow: 0 }); }
+  }
+  // kantor(K, t, {dinding}): kantor: jendela dengan gedung, jam dinding yang berjalan, meja dengan monitor grafik, tanaman
+  function kantor(K, t, o = {}) {
+    PK.bg.wall(K, t, o.dinding || '#dbe7f0', { floor: false }); lantai(K, '#8d93a6', '#f4f7fa');
+    PK.rect(K, 70, 600, 470, 420, 18, '#fffaf0', { seed: 851 }); PK.rect(K, 94, 624, 422, 372, 10, '#a9dcf0', { seed: 852, rim: false, small: true, shadow: 0.4 });
+    for (const [bx, bh, c] of [[104, 250, '#5f7fa6'], [190, 180, '#7895b8'], [270, 310, '#4f6f96'], [372, 220, '#6c8bb0'], [448, 150, '#88a3c2']]) { PK.rect(K, bx, 996 - bh, 68, bh, 4, c, { seed: 853 + bx, rim: false, small: true, shadow: 0 }); for (let j = 0; j < Math.floor(bh / 46); j++) PK.rect(K, bx + 14, 996 - bh + 16 + j * 46, 40, 16, 3, 'rgba(255,243,176,0.8)', { seed: 860 + j, rim: false, small: true, shadow: 0 }); }
+    PK.line(K, [[305, 626], [305, 994]], 12, '#fffaf0', { seed: 866, shadow: 0.4 });
+    PK.ellipse(K, 800, 720, 96, 96, '#fffaf0', { seed: 870 }); for (let i = 0; i < 12; i++) PK.line(K, [[800 + Math.sin(i * 30 * D) * 74, 720 - Math.cos(i * 30 * D) * 74], [800 + Math.sin(i * 30 * D) * 84, 720 - Math.cos(i * 30 * D) * 84]], i % 3 ? 4 : 8, pal.ink, { seed: 871, shadow: 0, raw: true });
+    const jam = (o.jam ?? 9) + t / 6; PK.line(K, [[800, 720], [800 + Math.sin(jam * 30 * D) * 44, 720 - Math.cos(jam * 30 * D) * 44]], 10, pal.ink, { seed: 873, raw: true }); PK.line(K, [[800, 720], [800 + Math.sin(jam * 360 * D) * 66, 720 - Math.cos(jam * 360 * D) * 66]], 6, pal.pain, { seed: 874, raw: true });
+    PK.rect(K, 600, 1360, 460, 44, 12, '#b07a45', { seed: 880 }); for (const lx of [630, 1000]) PK.rect(K, lx, 1400, 30, 170, 6, '#8a5a36', { seed: 881 + lx });
+    PK.rect(K, 800, 1300, 60, 64, 6, pal.ink, { seed: 884, small: true }); PK.rect(K, 670, 1090, 320, 220, 18, '#2c2950', { seed: 885 }); PK.rect(K, 690, 1110, 280, 180, 8, '#fffaf0', { seed: 886, rim: false, small: true, shadow: 0 });
+    [0.35, 0.6, 0.45, 0.85].forEach((v, i) => { const h = 140 * v * (0.9 + 0.1 * Math.sin(t * 2 + i)); PK.rect(K, 712 + i * 62, 1278 - h, 42, h, 6, [pal.mint, pal.star, pal.pain, '#6b5bd6'][i], { seed: 888 + i, rim: false, small: true, shadow: 0 }); });
+    PK.paper(K, [[84, 1560], [196, 1560], [180, 1440], [100, 1440]], '#ef8a7a', { seed: 892 }); for (const [dx, dy, r] of [[-40, -70, 60], [30, -110, 70], [70, -40, 54], [0, -30, 50]]) PK.blob(K, 140 + dx + PK.wob(t, dx, 2), 1420 + dy, r, r * 1.2, 5, 0.12, pal.hills[(dx + 40) % 4 | 0] || '#5aa66a', { seed: 893 + dx });
+  }
+  // layarHP(K, t, {latar, layar, kepala, nama, status}): satu HP besar memenuhi layar. Kembalikan kotak isi {x, y, w, h} untuk pesan().
+  function layarHP(K, t, o = {}) {
+    PK.bg.wall(K, t, o.latar || '#bfe3d6', { floor: false }); PK.rect(K, 150, 480, 780, 1250, 72, pal.ink, { seed: 901, amp: 2 }); PK.rect(K, 182, 516, 716, 1178, 46, o.layar || '#fffaf0', { seed: 902, rim: false, small: true, shadow: 0 });
+    PK.paper(K, [[182, 562], [228, 516], [852, 516], [898, 562], [898, 690], [182, 690]], o.kepala || '#6b5bd6', { seed: 903, rim: false, small: true, shadow: 0, raw: true }); PK.rect(K, 450, 528, 180, 30, 15, pal.ink, { seed: 904, rim: false, small: true, shadow: 0 });
+    PK.ellipse(K, 262, 630, 40, 40, '#fffaf0', { seed: 905, rim: false, small: true, shadow: 0.4 }); if (o.avatar) { K.save(); K.translate(262, 630); o.avatar(K); K.restore(); }
+    if (o.nama) PK.text(K, o.nama, 326, 628, 46, '#fffaf0', { rim: false, font: 'Nunito', align: 'left' }); if (o.status) PK.text(K, o.status, 326, 670, 28, 'rgba(255,250,240,0.8)', { rim: false, font: 'Nunito', weight: 700, align: 'left' });
+    return { x: 182, y: 690, w: 716, h: 1004 };
+  }
+  // pesan(K, daftar, t, R, o): gelembung chat kertas di dalam kotak R. daftar = [{t0, sisi: 'aku'|'dia', teks}, {t0, catatan: 'Dibaca 23.47'}]
+  function pesan(K, daftar, t, R, o = {}) {
+    const size = o.size || 44; let y = R.y + 36; K.save(); K.font = PK.font(size, 800, 'Nunito');
+    for (const m of daftar) { const p = PK.pop(t, m.t0); if (p <= 0.001) continue;
+      if (m.catatan) { K.save(); K.translate(R.x + R.w - 150, y + 26); K.scale(p, p); PK.plate(K, m.catatan, 0, 0, { size: 30, fill: '#ffd54a', rot: -2, font: 'Nunito' }); K.restore(); y += 84; continue; }
+      const L = []; let cur = ''; for (const w of m.teks.split(' ')) { const n = cur ? cur + ' ' + w : w; if (cur && K.measureText(n).width > R.w * 0.66) { L.push(cur); cur = w; } else cur = n; } if (cur) L.push(cur);
+      const bw = Math.max(...L.map(l => K.measureText(l).width)) + 60, bh = L.length * size * 1.2 + 44, aku = m.sisi === 'aku', bx = aku ? R.x + R.w - 30 - bw : R.x + 30;
+      K.save(); K.translate(aku ? bx + bw : bx, y + bh); K.scale(p, p); K.translate(-(aku ? bx + bw : bx), -(y + bh)); PK.rect(K, bx, y, bw, bh, 28, aku ? (o.aku || '#3cc9a8') : (o.dia || '#e9e4f5'), { seed: 920 + m.teks.length, amp: 1.6 });
+      L.forEach((l, i) => PK.text(K, l, bx + 30, y + 22 + size * 0.86 + i * size * 1.2, size, aku ? '#fffaf0' : pal.ink, { rim: false, font: 'Nunito', weight: 800, align: 'left' })); K.restore(); y += bh + 24; }
+    K.restore();
+  }
+  // ════════ properti ════════
+  // uang(K, x, y, s, st): selembar uang kertas, pusat di (x, y). st: rot, warna, tanda
+  function uang(K, x, y, s, st = {}) { K.save(); K.translate(x, y); K.rotate((st.rot || 0) * D); K.scale(s, s); PK.rect(K, -120, -62, 240, 124, 12, st.warna || '#7fd0a0', { seed: 941, amp: 1.4 }); PK.rect(K, -104, -46, 208, 92, 6, 'rgba(47,138,90,0.25)', { seed: 942, rim: false, small: true, shadow: 0 }); PK.ellipse(K, 0, 0, 36, 36, '#d9f5e3', { seed: 943, rim: false, small: true, shadow: 0.3 }); PK.text(K, st.tanda || 'Rp', 0, 12, 34, '#2f8a5a', { rim: false, font: 'Nunito' }); K.restore(); }
+  // hp(K, x, y, s, st): HP genggam, pusat di (x, y), ≈ 170 × 300. st: rot, layar (warna), baris (jumlah gelembung kecil 0-3), notif (titik merah)
+  function hp(K, x, y, s, st = {}) { K.save(); K.translate(x, y); K.rotate((st.rot || 0) * D); K.scale(s, s); PK.rect(K, -85, -150, 170, 300, 26, pal.ink, { seed: 951 }); PK.rect(K, -70, -128, 140, 256, 12, st.layar || '#bfe8ff', { seed: 952, rim: false, small: true, shadow: 0 });
+    for (let i = 0; i < (st.baris ?? 3); i++) PK.rect(K, i % 2 ? -10 : -58, -104 + i * 62, 70 + (i * 23) % 30, 40, 14, i % 2 ? '#3cc9a8' : '#fffaf0', { seed: 953 + i, rim: false, small: true, shadow: 0.3 }); if (st.notif) PK.ellipse(K, 70, -140, 24, 24, pal.pain, { seed: 957, small: true }); K.restore(); }
+  // dompet(K, x, y, s, st): dompet, pusat di (x, y), ≈ 360 × 260. st: buka (0..1 tutup terangkat), isi (0-3 lembar uang menyembul), warna, rot
+  function dompet(K, x, y, s, st = {}) {
+    const col = st.warna || '#a65c33', bk = cl(st.buka ?? 0), n = st.isi ?? 0; K.save(); K.translate(x, y); K.rotate((st.rot || 0) * D); K.scale(s, s);
+    PK.rect(K, -180, -110, 360, 230, 34, '#7a3f1f', { seed: 961 }); for (let i = 0; i < n; i++) uang(K, -50 + i * 46, -116 - 34 * bk - i * 10, 0.72, { rot: -8 + i * 8 });
+    PK.rect(K, -180, -70, 360, 190, 34, col, { seed: 963 }); PK.line(K, [[-150, -40], [150, -40], [150, 92], [-150, 92], [-150, -40]], 5, '#f0c9a0', { seed: 964, shadow: 0, dash: [16, 12], raw: true });
+    K.save(); K.translate(0, -70); K.scale(1, 1 - 1.7 * bk); PK.paper(K, [[-180, 0], [180, 0], [150, 104], [-150, 104]], '#8f4d28', { seed: 966, amp: 1.6 }); PK.ellipse(K, 0, 86, 22, 22, pal.star, { seed: 967, small: true }); K.restore(); K.restore();
+  }
+  // kalender(K, x, y, s, st): kalender dinding, pusat di (x, y), ≈ 300 × 360. st: bulan, tanggal, warna, lingkar (0..1 lingkaran merah), rot
+  function kalender(K, x, y, s, st = {}) {
+    K.save(); K.translate(x, y); K.rotate((st.rot ?? PK.wob(st.t || 0, 3, 1.2)) * D); K.scale(s, s); PK.rect(K, -150, -180, 300, 360, 22, '#fffaf0', { seed: 971 }); PK.paper(K, [[-150, -160], [-128, -180], [128, -180], [150, -160], [150, -84], [-150, -84]], st.warna || pal.pain, { seed: 972, rim: false, small: true, shadow: 0, raw: true });
+    for (const rx of [-80, 80]) { PK.ellipse(K, rx, -180, 16, 16, '#9a9aa8', { seed: 973 + rx, small: true }); } if (st.bulan) PK.text(K, st.bulan, 0, -112, 44, '#fffaf0', { rim: false, font: 'Nunito' });
+    PK.text(K, String(st.tanggal ?? ''), 0, 110, 190, pal.ink, { rim: false, font: 'Nunito' });
+    const lg = cl(st.lingkar ?? 0); if (lg > 0) { const pts = []; for (let i = 0; i <= 40 * lg; i++) { const a = -2.2 + i / 40 * 6.9; pts.push([Math.cos(a) * 128, 44 + Math.sin(a) * 104]); } if (pts.length > 1) PK.line(K, pts, 12, pal.pain, { seed: 976, shadow: 0, raw: true }); } K.restore();
+  }
+  // amplop(K, x, y, s, st): amplop gaji, pusat di (x, y), ≈ 380 × 240. st: label, buka (0..1 tutup terbuka), keluar (0..1 uang menyembul), rot
+  function amplop(K, x, y, s, st = {}) {
+    const bk = cl(st.buka ?? 0), kl = cl(st.keluar ?? 0); K.save(); K.translate(x, y); K.rotate((st.rot || 0) * D); K.scale(s, s);
+    PK.rect(K, -190, -120, 380, 240, 16, '#e9d7a8', { seed: 981 }); if (bk > 0.5) PK.paper(K, [[-190, -120], [190, -120], [0, -120 - 150 * (bk - 0.5) * 2]], '#dcc68c', { seed: 982, amp: 1.4 });
+    if (kl > 0) { uang(K, -30, -110 - 120 * kl, 0.95, { rot: -6 }); uang(K, 40, -100 - 90 * kl, 0.95, { rot: 7 }); }
+    PK.paper(K, [[-190, -120], [190, -120], [190, 120], [-190, 120]], '#f3e3b8', { seed: 984, amp: 1.6 }); PK.line(K, [[-190, 120], [0, -10], [190, 120]], 5, '#cdb67a', { seed: 985, shadow: 0, raw: true });
+    if (bk <= 0.5) PK.paper(K, [[-190, -120], [190, -120], [0, -120 + 150 * (1 - bk * 2)]], '#e2cd96', { seed: 986, amp: 1.4 }); if (st.label) PK.plate(K, st.label, 0, 62, { size: 46, fill: pal.pain, color: '#fffaf0', rot: -3, font: 'Nunito' }); K.restore();
+  }
+  // kopi(K, x, y, s, t): cangkir kopi beruap (alas cangkir di x, y)
+  function kopi(K, x, y, s, t = 0) { K.save(); K.translate(x, y); K.scale(s, s); for (let i = 0; i < 2; i++) { const pts = []; for (let k = 0; k <= 8; k++) pts.push([-24 + i * 48 + Math.sin(k * 0.9 + t * 3 + i) * 12, -150 - k * 18]); PK.line(K, pts, 9, 'rgba(255,250,240,0.8)', { seed: 991 + i, shadow: 0, raw: true }); }
+    PK.ellipse(K, 0, 6, 130, 22, '#fffaf0', { seed: 993 }); PK.line(K, [[86, -104], [136, -90], [128, -44], [80, -34]], 18, '#fffaf0', { seed: 994 }); PK.paper(K, [[-90, -130], [90, -130], [70, 0], [-70, 0]], '#fffaf0', { seed: 995, amp: 1.4 }); PK.ellipse(K, 0, -130, 86, 20, '#7a4a2a', { seed: 996, rim: false, small: true, shadow: 0 }); K.restore(); }
+  // meja(K, x, y, w, col): meja bundar kafe (permukaan di x, y)
+  function meja(K, x, y, w = 420, col = '#c98a5a') { PK.rect(K, x - 18, y, 36, 1600 - y, 6, '#7a4f2c', { seed: 997 }); PK.ellipse(K, x, 1596, w * 0.3, 20, '#7a4f2c', { seed: 998 }); PK.ellipse(K, x, y, w / 2, 30, col, { seed: 999, amp: 2 }); }
+  const cl = v => Math.min(1, Math.max(0, v));
+  return { wajah, orang, hati, koin, kamar, balon, kafe, kantor, layarHP, pesan, uang, hp, dompet, kalender, amplop, kopi, meja };
 })();
