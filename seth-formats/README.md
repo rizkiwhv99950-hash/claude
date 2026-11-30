@@ -59,6 +59,29 @@ dan mendaftarkan format di `catalogo/formatos.json`, halaman katalog dan tabel `
 | `lab` | Meja percobaan | Mitos lawan fakta, menguji keyakinan |
 | `analogi` | Analogi berdampingan | Gagasan abstrak dengan padanan sehari-hari |
 
+## 10 format bawaan: nama baru dan tambahan
+
+Pemasang juga menambal 10 format bawaan di tempat (file kit aslinya tidak disalin ke repo ini):
+
+| id | Nama baru | Nama asli |
+|---|---|---|
+| `papel` | Guntingan Kertas | Paper cut-out |
+| `maqueta` | Maket Mini | 3D model world |
+| `viaje-3d` | Jelajah 3D | 3D journey |
+| `numeros` | Angka Melesat | Growing numbers |
+| `pantalla-dividida` | Layar Kembar | Split screen |
+| `plastilina` | Plastisin | Clay |
+| `sombras` | Wayang Bayang | Shadow theater |
+| `mapa` | Peta Tua | Old map |
+| `retro` | Game Jadul | Retro video game |
+| `tablero` | Papan Detektif | Investigation board |
+
+- Nama dan uraian di katalog berbahasa Indonesia (`nama-format.json`). `id` tidak berubah.
+- Pemeran bersama (`KT.orang`, `KT.hati`, `KT.otak`, `KT.koin`) ikut dimuat di enam format 2D: `papel`, `numeros`, `sombras`, `mapa`, `retro`, `tablero`.
+- Panduan tiap format mendapat catatan: naskah Indonesia mengikuti skill `naskah-santai`.
+
+Lisensi seth-scorer mengizinkan mengubah skill untuk pemakaian sendiri, tetapi melarang membagikan file-filenya atau menaruhnya di repositori. Karena itu repo ini hanya berisi tambahan buatan sendiri, bukan salinan skill.
+
 ## Membuat video dengan format baru
 
 ```

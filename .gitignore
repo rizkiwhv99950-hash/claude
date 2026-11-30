@@ -1,2 +1,6 @@
 # video antara saat render; hasil akhir ada di out/
 videos/wanita-bawel/build/video.mp4
+
+# halaman mesin milik skill seth-scorer: tidak disimpan di repo (lisensi). Pulihkan dengan:
+#   cp ~/.claude/skills/seth-scorer/engines/canvas2d/template/index.html videos/<proyek>/
+videos/*/index.html

@@ -7,6 +7,7 @@ const SKILL = path.resolve(process.argv[2] || path.join(os.homedir(), '.claude/s
 if (!fs.existsSync(path.join(SKILL, 'catalogo/formatos.json'))) { console.error('skill seth-scorer tidak ditemukan di ' + SKILL); process.exit(1); }
 const LIST = fs.readdirSync(SRC).filter(n => n.endsWith('.json')).map(n => JSON.parse(fs.readFileSync(path.join(SRC, n), 'utf8'))).filter(f => fs.existsSync(path.join(SRC, f.id + '.js')) && fs.existsSync(path.join(SRC, f.id + '.prueba.js'))).sort((a, b) => a.urutan - b.urutan);
 const catF = path.join(SKILL, 'catalogo/formatos.json'), cat = JSON.parse(fs.readFileSync(catF, 'utf8'));
+const skillMdAwal = path.join(SKILL, 'SKILL.md');
 const w = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 for (const f of LIST) {
   const kit = path.join(SKILL, 'kits/formatos', f.id), pr = path.join(kit, 'prueba');
@@ -27,6 +28,30 @@ for (const f of LIST) {
   const i = cat.formatos.findIndex(x => x.id === f.id); if (i >= 0) cat.formatos[i] = entry; else cat.formatos.push(entry);
 }
 w(catF, JSON.stringify(cat, null, 1));
+
+// ── 10 format bawaan: nama dan uraian baru (bahasa Indonesia), pemeran bersama, catatan panduan. File kit aslinya tidak disalin ke sini: hanya ditambal di tempat.
+const NAMA = JSON.parse(fs.readFileSync(path.join(HERE, 'nama-format.json'), 'utf8'));
+const PEMERAN = ['papel', 'numeros', 'sombras', 'mapa', 'retro', 'tablero'];   // kit canvas2d yang memuat adegan dari scenes/
+{
+  const c2 = JSON.parse(fs.readFileSync(catF, 'utf8'));
+  for (const f of c2.formatos) { const n = NAMA[f.id]; if (!n) continue; if (!f.nombre_asli) f.nombre_asli = f.nombre; Object.assign(f, n); }
+  w(catF, JSON.stringify(c2, null, 1)); cat.formatos = c2.formatos;
+  for (const id of PEMERAN) {
+    const kit = path.join(SKILL, 'kits/formatos', id), kj = path.join(kit, 'kit.json'); if (!fs.existsSync(kj)) continue;
+    const k = JSON.parse(fs.readFileSync(kj, 'utf8')); fs.copyFileSync(path.join(SRC, 'kt_base.js'), path.join(kit, 'kt_base.js'));
+    if (!(k.files || []).includes('kt_base.js')) { k.files = ['kt_base.js', ...(k.files || [])]; w(kj, JSON.stringify(k, null, 2)); }
+    const tl = path.join(kit, k.template || 'template', 'timeline.js');
+    if (fs.existsSync(tl)) { let t = fs.readFileSync(tl, 'utf8'); if (!t.includes('scenes/kt_base.js')) { t = t.replace(/SCENE_FILES\s*=\s*\[/, "SCENE_FILES = ['scenes/kt_base.js', "); fs.writeFileSync(tl, t); } }
+    const tsc = path.join(kit, k.template || 'template', 'scenes'); if (fs.existsSync(tsc)) fs.copyFileSync(path.join(SRC, 'kt_base.js'), path.join(tsc, 'kt_base.js'));
+  }
+  for (const [id, n] of Object.entries(NAMA)) {
+    const g = path.join(SKILL, 'guides/formatos', id + '.md'); if (!fs.existsSync(g)) continue; let t = fs.readFileSync(g, 'utf8'); if (t.includes('<!-- tambahan -->')) t = t.slice(0, t.indexOf('<!-- tambahan -->')).trimEnd() + '\n';
+    t += `\n<!-- tambahan -->\n**Name shown to the user.** "${n.nombre}" (the id stays \`${id}\`).\n\n**Indonesian scripts.** Follow the \`naskah-santai\` skill: everyday spoken Indonesian, key words people really say, and on-screen words equal to the spoken words.\n` +
+      (PEMERAN.includes(id) ? `\n**Shared cast.** \`scenes/kt_base.js\` is loaded first, so \`KT.orang\` (stick-style human), \`KT.hati\`, \`KT.otak\`, \`KT.koin\` and the \`KT\` drawing tools are available. Use them only where they fit this format's look (redraw them in its palette, or place them as cut-outs); the format's own figures come first.\n` : '');
+    fs.writeFileSync(g, t);
+  }
+  if (fs.existsSync(skillMdAwal)) { let L = fs.readFileSync(skillMdAwal, 'utf8').split('\n'); L = L.map(l => { const m = l.match(/^\| `([a-z0-9-]+)` \|/); if (!m || !NAMA[m[1]]) return l; const f = cat.formatos.find(x => x.id === m[1]); return `| \`${f.id}\` | ${f.nombre} | ${f.engine} | ${f.sirve} | yes | real frame |`; }); fs.writeFileSync(skillMdAwal, L.join('\n')); }
+}
 // halaman katalog: data tertanam
 const idx = path.join(SKILL, 'catalogo/index.html');
 if (fs.existsSync(idx)) {
