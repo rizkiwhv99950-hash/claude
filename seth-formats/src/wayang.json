@@ -1,0 +1,51 @@
+{
+ "id": "wayang",
+ "ns": "wayang",
+ "urutan": 0,
+ "ganti": "sombras",
+ "nombre": "Wayang Kulit",
+ "linea": "Kelir kain yang disinari blencong: wayang berbentuk orang, bertatah lubang cahaya, digerakkan tuding.",
+ "sirve": "Love and family stories, quiet psychology, life lessons, folk tales, anything told slowly and warmly.",
+ "filtros": [
+  "historia",
+  "misterio",
+  "salud"
+ ],
+ "still": 7.6,
+ "reel": {
+  "tail": 1.0,
+  "captions": {
+   "font": "Playfair Display",
+   "weight": 800,
+   "color": "#2a1408",
+   "emphasis": "#a8281a",
+   "size": 70,
+   "y": 320,
+   "emphasize": []
+  },
+  "theme": {
+   "accent": "#d6963f"
+  }
+ },
+ "naskah": "Dulu, tiap malam dia cerita terus. Sekarang, dia cuma duduk diam. Bukan nggak sayang. Dia lagi capek.",
+ "look": "A wayang kulit screen: warm cloth lit by a flickering oil lamp, kawung batik bands above and below, a banana-trunk base. The puppets are human-shaped side-view silhouettes with carved light holes (eye, necklace, cloth patterns), jointed arms moved by thin rods, planted in the base. A puppet that moves away from the cloth grows, blurs and fades; a leaf-shaped gunungan opens and closes each act. This replaces the older shadow-theater format.",
+ "api": [
+  "kelir(K, t, {redup, lampuY}) — the lit cloth; call first. Puppets are planted at y 1650",
+  "bingkai(K, t) — batik bands and the banana trunk; call last so they cover the rods",
+  "orang(K, x, y, s, t, {hadap, rambut: 'sanggul'|'pendek'|'panjang', busana: 'rok'|'celana', lenganDepan [a1, a2], lenganBelakang, tunduk, jarak, seed}) — a human-shaped puppet seen from the side, about 880 px tall at s = 1",
+  "gunungan(K, x, y, s, t, {jarak, miring}) — the leaf-shaped kayon for opening, closing and scene changes",
+  "pohon(K, x, y, s, t, o) / rumah(K, x, y, s, t, o) — scenery shadows",
+  "hati(K, x, y, s, t, {tinggi, jarak}) — a heart on a rod",
+  "benda(K, x, y, w, h, gambar(c), o) — your own shadow prop on a rod",
+  "bayang(K, x, y, w, h, gambar(c), {jarak, alpha}) — draw anything as a shadow; jarak 0 sharp on the cloth, 1 big and blurred",
+  "lubang(c, f) — carve light holes inside a shadow drawing; wajik(c, x, y, r) — diamond hole",
+  "ucap(K, x, y, t, t0, arah) — speech flecks from a mouth",
+  "tancap(t, t0, dari, ke) — slide in from the side and plant"
+ ],
+ "rules": [
+  "Human-shaped puppets of our own design; do not copy named wayang characters or their recognisable silhouettes.",
+  "Feeling is shown with distance: bring a puppet close to the cloth when it speaks, pull it away (jarak) when it withdraws.",
+  "Slow pace: two or three puppets, one gesture per phrase, the lamp dims once at most.",
+  "No faces beyond the carved eye: emotion comes from the head tilt and the arms."
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "id": "kartun",
+ "ns": "kartun",
+ "nombre": "Kartun stickman",
+ "linea": "Tokoh stik tebal bermata bulat dan maskot Hati, Otak, Koin di ruang berwarna datar.",
+ "sirve": "Love, psychology and money explained through everyday situations with recurring characters.",
+ "filtros": [
+  "humor",
+  "salud",
+  "como-funciona"
+ ],
+ "still": 6.9,
+ "reel": {
+  "captions": {
+   "font": "Nunito",
+   "weight": 900,
+   "color": "#ffffff",
+   "emphasis": "#ffd23f",
+   "size": 76,
+   "emphasize": []
+  },
+  "theme": {
+   "accent": "#ffd23f"
+  }
+ },
+ "naskah": "Jam dua pagi. Kamu masih menatap chat yang cuma dibaca. Otak bilang, tidur. Hati bilang, cek sekali lagi.",
+ "look": "Flat-colour rooms and outdoor sets with thick dark outlines. A stick-style human with a round head and big round eyes acts out the situation while the Heart and the Brain argue beside them.",
+ "api": [
+  "kamar(K, t, {malam, dinding, lantai, jendela}) — a bedroom, night or day",
+  "taman(K, t) — outdoors by day, drifting clouds",
+  "sinar(K, t, a, b) — rotating cartoon sunburst background",
+  "lantai(K, y, col) — curved floor for the sunburst set",
+  "hp(c) — small phone to pass as holdR",
+  "layarChat(K, x, y, p, {nama, status, pesan, cap, pCap, ekor, getar}) — enlarged chat card with a tail to the phone",
+  "jamDigital(K, x, y, s, str, t, kedut) — bedside table with a glowing digital clock"
+ ],
+ "rules": [
+  "One situation per scene: a person, one object that carries the idea, and at most two mascots.",
+  "Eyes and mouth change on every phrase; the mascots enter on their own word.",
+  "Captions are white on dark sets and dark on bright sets: change captions.color when the set changes."
+ ],
+ "urutan": 1
+}

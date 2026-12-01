@@ -1,0 +1,7 @@
+{"id": "kartu", "ns": "kartu", "urutan": 12, "nombre": "Kartu koleksi", "linea": "Kartu koleksi di meja beludru: tiap tokoh atau konsep punya angka kekuatan, lalu diadu.",
+ "sirve": "Comparisons, two options facing each other, personality types, pros and cons as stats.", "filtros": ["cifras", "humor", "curiosidad"], "still": 8.6,
+ "reel": {"captions": {"font": "Nunito", "weight": 900, "color": "#fff8e8", "emphasis": "#ffe14d", "size": 72, "y": 300, "emphasize": []}, "theme": {"accent": "#ffe14d"}},
+ "naskah": "Jam dua pagi. Si Otak: logika sembilan puluh. Si Hati: nekat sembilan puluh sembilan. Tebak, siapa yang menang.",
+ "look": "A green felt table under a lamp. Collectible cards of our own design flip face up one at a time: a coloured frame, a name banner, an art window with the cast, stat bars that fill, a quote. A VS badge slams between them; the winner grows over spinning rays while the loser dims.",
+ "api": ["meja(K, t, col) — felt table; card area y 560-1560", "kartu(K, x, y, w, p, {warna, nama, tipe, gambar(c), bg, stat [[label, 0-100]], pStat, kutipan, rot, balik, kilau, redup}) — a card centred on (x, y); balik 0→1 flips it face up", "vs(K, s, x, y, p) — jagged badge between two cards", "sinarMenang(K, x, y, r, t, p) — spinning rays behind the winner", "pita(K, s, x, y, p) — ribbon label"],
+ "rules": ["Our own card layout and invented stats; never a real card game's frame, symbols or names.", "Two cards, at most three, on the table; three stats each.", "Flip, fill the stats, then compare: one beat each."]}

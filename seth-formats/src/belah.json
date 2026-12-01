@@ -1,0 +1,7 @@
+{"id": "belah", "ns": "belah", "urutan": 17, "nombre": "Potongan melintang", "linea": "Benda dibelah oleh garis potong: bagian dalamnya terlihat dan diberi penunjuk bernomor.",
+ "sirve": "What is inside something: a head, a body, a wallet, a machine, a decision. How its parts share the space.", "filtros": ["como-funciona", "salud", "curiosidad"], "still": 6.4,
+ "reel": {"captions": {"font": "Nunito", "weight": 900, "color": "#2b1b3d", "emphasis": "#e8203f", "size": 72, "y": 300, "emphasize": []}, "theme": {"accent": "#e8203f"}},
+ "naskah": "Isi kepala orang yang lagi jatuh cinta: sepuluh persen logika, sembilan puluh persen, dia.",
+ "look": "A clean technical background with a pale grid. One big object fills the frame; a red dashed cut line sweeps across it and the inside appears, with hatched cut faces. Numbered callouts with elbow leaders name each part and its share.",
+ "api": ["latar(K, t, {a, b}) — background; object area y 560-1560", "belah(K, p, luar(c), dalam(c), {arah: 'atas'|'kanan', a, b, x0, x1}) — draw the outside, then open the inside along a moving cut line (p 0→1)", "arsir(c, x, y, w, h, col, gap) — hatching for cut faces", "penunjuk(K, s, x, y, tx, ty, p, {nomor, sub, col}) — numbered callout with an elbow leader to (tx, ty)", "lapis(K, x, y, r, daftar[{col, f}], p) — a layered ball with a quarter cut open"],
+ "rules": ["One object per scene, as big as the frame allows.", "Cut once, then name two to four parts in the order the voice names them.", "Shares and sizes inside must match the numbers spoken."]}

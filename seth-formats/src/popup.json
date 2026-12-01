@@ -1,0 +1,7 @@
+{"id": "popup", "ns": "popup", "urutan": 8, "nombre": "Buku pop-up", "linea": "Buku terbuka di meja: potongan kertas berdiri dari halamannya satu per satu.",
+ "sirve": "Tales, childhood beliefs, expectations versus reality, gentle explainers.", "filtros": ["historia", "curiosidad", "humor"], "still": 5.4,
+ "reel": {"captions": {"font": "Nunito", "weight": 900, "color": "#fff7e6", "emphasis": "#ffe14d", "size": 74, "y": 300, "emphasize": []}, "theme": {"accent": "#ffe14d"}},
+ "naskah": "Dulu kamu kira cinta itu istana. Ternyata isinya, cicilan.",
+ "look": "An open book on a wooden desk, seen from the front. Paper cut-outs with white edges and fold tabs stand up from the page on their word, with a soft shadow; full-width paper strips make hills or skylines; a page turn clears the stage.",
+ "api": ["buku(K, t, {meja, sampul, atas, bawah}) — desk and open book; the hinge is at y 1180, pieces stand between y 1180 and 1560", "berdiri(K, x, y, w, h, p, gambar(c), {miring}) — a paper piece standing up at base (x, y); draw around (0,0), base at +h/2", "lapis(K, y, puncak[[x, tinggi]], col, p) — a full-width paper strip rising (hills, skyline)", "balik(K, p, col) — a page turning to clear the stage (p 0→1)", "kedalaman(d) — {y, s} for depth d from 0 (back, at the hinge) to 1 (front)"],
+ "rules": ["Back pieces first, front pieces last; a front piece never hides the piece being talked about.", "Three to five pieces per spread, then turn the page.", "Pieces stand up (KT.pop) and may wobble; they do not slide."]}

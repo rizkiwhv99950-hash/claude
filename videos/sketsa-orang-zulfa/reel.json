@@ -1,0 +1,24 @@
+{
+  "style": "canvas2d",
+  "name": "orang",
+  "presenter": false,
+  "chrome": false,
+  "tail": 1.2,
+  "captions": {
+    "font": "Nunito",
+    "weight": 900,
+    "color": "#ffffff",
+    "emphasis": "#ffd23f",
+    "size": 76,
+    "emphasize": [
+      "dua",
+      "dibaca",
+      "tidur",
+      "lagi"
+    ]
+  },
+  "theme": {
+    "accent": "#ffd23f"
+  },
+  "language": "id"
+}
