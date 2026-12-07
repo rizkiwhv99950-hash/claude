@@ -1,0 +1,3 @@
+- Menunda dipandang sebagai cara memperbaiki suasana hati jangka pendek, mendahulukan rasa enak sekarang di atas tujuan jangka panjang | Sirois, F. & Pychyl, T. (2013). Procrastination and the Priority of Short-Term Mood Regulation. Social and Personality Psychology Compass 7(2), 115-127. https://eprints.whiterose.ac.uk/91793/
+- Pychyl: "Procrastination is an emotion regulation problem, not a time management problem." | https://carleton.ca/news/story/procrastination-problem-tim-pychyl/
+- Perasaan tidak enak terhadap tugas (bosan, takut gagal) dan lega sesaat saat menghindar | https://www.apa.org/news/podcasts/speaking-of-psychology/procrastinate

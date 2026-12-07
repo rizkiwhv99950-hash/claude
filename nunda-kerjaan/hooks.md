@@ -1,0 +1,10 @@
+- * Deadline-nya besok pagi, tapi kamu malah scroll HP sampai jam dua belas malem.
+- * Kamu nunda kerjaan bukan karena males.
+- * Otak kamu sengaja bikin kamu nunda, dan ada alasannya.
+- Kenapa kerjaan lima menit bisa kamu tunda tiga hari?
+- Tiap kali buka HP pas harus kerja, otak kamu lagi kabur.
+- Nunda itu urusan perasaan, jamnya cuma korban.
+- Kamu tahu harus mulai, tapi tangan malah buka HP.
+- Ada alasan kenapa nyapu kamar tiba-tiba seru pas lagi deadline.
+- Coba ingat kerjaan yang kamu tunda dari minggu lalu.
+- Kalau nunda itu enak, kenapa abis itu malah nyesel?
