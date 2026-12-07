@@ -1,20 +1,27 @@
 {
-  "style": "canvas2d",
-  "name": "nunda-kerjaan",
-  "language": "id",
-  "tail": 0.8,
-  "cetak": "langsung",
-  "captions": {
-    "font": "Rubik",
-    "weight": 900,
-    "color": "#ffffff",
-    "emphasis": "#ffd23f",
-    "size": 72,
-    "y": 1500,
-    "emphasize": []
-  },
-  "theme": {
-    "accent": "#ff5fa2"
-  },
-  "format": "chat"
+ "style": "canvas2d",
+ "name": "nunda-kerjaan",
+ "language": "id",
+ "tail": 0.8,
+ "cetak": "langsung",
+ "captions": {
+  "font": "Rubik",
+  "weight": 900,
+  "color": "#ffffff",
+  "emphasis": "#ffd23f",
+  "size": 72,
+  "y": 1500,
+  "emphasize": []
+ },
+ "theme": {
+  "accent": "#ff5fa2"
+ },
+ "format": "chat",
+ "music": "audio/musik.wav",
+ "musik": {
+  "suasana": "lucu",
+  "bpm": 122.0,
+  "seed": 1,
+  "kunci": 0
+ }
 }
